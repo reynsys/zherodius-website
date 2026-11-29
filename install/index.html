@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Zherodius</title>
+<meta name="description" content="Put Zherodius on a board by USB.">
+<link rel="icon" type="image/png" href="../images/reynsys-logo.png">
+<style>
+:root { --ink: #1d1f23; --soft: #4a4d53; --line: #e6e7ea; --red: #b3141a; }
+html, body { margin: 0; background: #fff; color: var(--ink); }
+body { font-family: Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.55; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
+h1 { font-size: 32px; margin: 0 0 24px; }
+h2 { font-size: 20px; margin: 32px 0 8px; }
+a { color: var(--red); }
+fieldset { border: 0; margin: 0; padding: 0; }
+select { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+button { font: inherit; font-weight: 600; padding: 10px 22px; border-radius: 8px; border: 1px solid var(--red); background: var(--red); color: #fff; cursor: pointer; }
+button.plain { background: #fff; color: var(--red); }
+button:disabled { opacity: .5; cursor: default; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+.soft { color: var(--soft); }
+.note { border-left: 3px solid var(--red); padding: 4px 0 4px 14px; margin: 16px 0; }
+progress { width: 100%; height: 14px; accent-color: var(--red); }
+#result dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 16px 0; font-size: 20px; }
+#result dt { color: var(--soft); }
+#result dd { margin: 0; font-weight: 700; letter-spacing: .02em; word-break: break-all; }
+[hidden] { display: none !important; }
+@media print { body * { visibility: hidden; } #result, #result * { visibility: visible; } #result .row, #result .next { display: none; } #result { position: absolute; top: 0; left: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Install Zherodius</h1>
+
+  <p id="nobrowser" class="note" hidden>This browser cannot reach a board by USB. Use Firefox 151 or newer, Chrome or Edge on a computer.</p>
+
+  <form id="form">
+    <h2>1. Your board</h2>
+    <select id="boards" name="board" required><option value="">Choose your board</option></select>
+
+    <h2>2. Plug the board into this computer by USB</h2>
+    <p class="soft">Use a USB cable that carries data.</p>
+
+    <p class="note">Everything on the board is erased.</p>
+    <div class="row">
+      <button type="submit" id="install">Install</button>
+      <button type="button" id="show" class="plain">Show setup password</button>
+    </div>
+  </form>
+
+  <div id="work" hidden>
+    <p id="status"></p>
+    <progress id="bar" max="100" value="0" hidden></progress>
+  </div>
+
+  <div id="result" hidden>
+    <p id="done"></p>
+    <dl>
+      <dt>Setup Wi-Fi</dt><dd id="ssid"></dd>
+      <dt>Password</dt><dd id="pass"></dd>
+    </dl>
+    <div class="row">
+      <button type="button" id="copy" class="plain">Copy</button>
+      <button type="button" id="print" class="plain">Print</button>
+    </div>
+    <p class="next">Next: join this Wi-Fi. The setup page opens. <a href="../guide.html#setup" target="_blank" rel="noopener">Guide</a></p>
+  </div>
+</main>
+
+<script type="module">
+import { ESPLoader, Transport } from "./esptool-js-0.7.1.js";
+import { checkInstallFile, findSetup, md5 } from "./check.js";
+
+// The boards Zherodius is made for (names as in ZherodiuS firmware/main/board.h, ZH_BOARD_NAME).
+// usb: what the board's USB looks like to the computer. "1a86:7523" = CH340 chip; "own" = the chip's own USB
+// (Espressif, 303a); "bridge" = a USB chip on the board (not 303a); no usb = not checked.
+const BOARDS = [
+  { id: "wroom32-ch340", name: "ESP32 board with ESP32-WROOM-32 module (USB chip CH340)", chip: "ESP32", usb: "1a86:7523" },
+  { id: "devkitc-32u", name: "ESP32-DevKitC with ESP32-WROOM-32U module", chip: "ESP32" },
+  { id: "esp32c3-devkitm-1", name: "ESP32-C3-DevKitM-1 (ESP32-C3-MINI-1 module)", chip: "ESP32-C3", usb: "bridge" },
+  { id: "waveshare-esp32c3-zero", name: "Waveshare ESP32-C3-Zero", chip: "ESP32-C3", usb: "own" },
+  { id: "waveshare-esp32s3-zero", name: "Waveshare ESP32-S3-Zero", chip: "ESP32-S3", usb: "own" },
+];
+const ESPRESSIF = 0x303a;
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+for (const b of BOARDS) $("boards").add(new Option(b.name, b.id));
+if (!("serial" in navigator)) { $("nobrowser").hidden = false; $("install").disabled = $("show").disabled = true; }
+
+function busy(on) { $("install").disabled = $("show").disabled = on; $("boards").disabled = on; }
+function say(s, pct) {
+  $("work").hidden = false; $("status").textContent = s;
+  $("bar").hidden = pct === undefined; if (pct !== undefined) $("bar").value = pct;
+}
+function chosen() { return BOARDS.find((b) => b.id === new FormData($("form")).get("board")); }
+const hex = (n) => (n ?? 0).toString(16).padStart(4, "0");
+
+function usbFits(b, info) {
+  const id = hex(info.usbVendorId) + ":" + hex(info.usbProductId);
+  if (b.usb === "own") return info.usbVendorId === ESPRESSIF;
+  if (b.usb === "bridge") return info.usbVendorId !== ESPRESSIF;
+  if (b.usb) return id === b.usb;
+  return true;
+}
+
+// Listen to what the board sends until it gives its setup line. Boards with the chip's own USB leave and come back
+// when they restart, so the port is looked for again by its USB numbers.
+async function readSetup(info, seconds) {
+  const end = Date.now() + seconds * 1000;
+  let got = "";
+  while (Date.now() < end) {
+    const port = (await navigator.serial.getPorts()).find((p) => {
+      const i = p.getInfo(); return i.usbVendorId === info.usbVendorId && i.usbProductId === info.usbProductId; });
+    if (!port) { await sleep(500); continue; }
+    try {
+      await port.open({ baudRate: 115200 });
+      await port.setSignals({ dataTerminalReady: false, requestToSend: false });   // let the board run
+      const reader = port.readable.getReader(), dec = new TextDecoder();
+      const stop = setTimeout(() => reader.cancel(), Math.max(0, end - Date.now()));
+      try {
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          got = (got + dec.decode(value, { stream: true })).slice(-4000);
+          const s = findSetup(got);
+          if (s) return s;
+        }
+      } finally { clearTimeout(stop); reader.releaseLock(); }
+    } catch (e) { await sleep(500); }
+    finally { try { await port.close(); } catch (e) {} }
+  }
+  return null;
+}
+
+function showResult(title, s) {
+  $("work").hidden = true; $("form").hidden = true; $("result").hidden = false;
+  $("done").textContent = title; $("ssid").textContent = s.ssid; $("pass").textContent = s.pass;
+}
+const NO_PASSWORD = "The setup Wi-Fi password did not arrive. Unplug the board, plug it in again, then press Show setup password.";
+
+$("form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const b = chosen();
+  let port;
+  try { port = await navigator.serial.requestPort(); } catch (e) { return; }   // no device chosen
+  busy(true);
+  let transport;
+  try {
+    const info = port.getInfo();
+    if (!usbFits(b, info)) { say(`This is not a ${b.name}. Nothing was changed.`); return; }
+
+    say("Checking the install file…");
+    const list = await (await fetch("files/boards.json", { cache: "no-store" })).json();
+    const name = list.files[b.id];
+    const file = name && new Uint8Array(await (await fetch("files/" + name, { cache: "no-store" })).arrayBuffer());
+    const ok = file && await checkInstallFile(file, b.id);
+    if (!ok) { say("The install file is damaged. Nothing was changed."); return; }
+
+    say("Connecting…");
+    transport = new Transport(port, false);
+    const loader = new ESPLoader({ transport, baudrate: 460800, romBaudrate: 115200, terminal: { clean() {}, writeLine() {}, write() {} } });
+    try { await loader.main(); }
+    catch (e) { say("No answer from the board. Hold its BOOT button while you press Install."); return; }
+    const size = await loader.detectFlashSize();
+    if (loader.chip.CHIP_NAME !== b.chip || !["4MB", "8MB", "16MB"].includes(size)) {
+      say(`This is not a ${b.name}. Nothing was changed.`); return;
+    }
+
+    say("Erasing…", 0);
+    await loader.writeFlash({
+      fileArray: [{ data: ok.image, address: 0 }],
+      flashMode: "keep", flashFreq: "keep", flashSize: "keep", eraseAll: true, compress: true,
+      reportProgress: (i, done, total) => say("Installing…", Math.round(done / total * 100)),
+      calculateMD5Hash: md5,
+    });
+    say("Starting…");
+    await loader.after("hard_reset");
+    await transport.disconnect(); transport = null;
+
+    const s = await readSetup(info, 40);
+    if (s) showResult(`Installed: Zherodius ${ok.version}`, s);
+    else say(`Installed: Zherodius ${ok.version}. ` + NO_PASSWORD);
+  } catch (e) {
+    say("Stopped: " + (e && e.message ? e.message : e) + ". Unplug the board, plug it in again, then press Install.");
+  } finally {
+    if (transport) { try { await transport.disconnect(); } catch (e) {} }
+    busy(false);
+  }
+});
+
+$("show").addEventListener("click", async () => {
+  let port;
+  try { port = await navigator.serial.requestPort(); } catch (e) { return; }
+  busy(true);
+  say("Waiting for the board…");
+  try {
+    const s = await readSetup(port.getInfo(), 20);
+    if (s) showResult("Your board", s);
+    else say("No setup Wi-Fi on this board. It is set up already, or it is not running Zherodius.");
+  } finally { busy(false); }
+});
+
+$("copy").addEventListener("click", () =>
+  navigator.clipboard.writeText(`Setup Wi-Fi: ${$("ssid").textContent}\nPassword: ${$("pass").textContent}`));
+$("print").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>
