@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zherodius</title>
-<meta name="description" content="Ready-made firmware for ESP32, ESP32-C3 and ESP32-S3 boards: relays, lights, sensors and displays, configured in the device's own web interface.">
+<title>Zherodius: custom firmware for ESP32 devices</title>
+<meta name="description" content="Zherodius turns an ESP32, ESP32-C3 or ESP32-S3 board into a smart device: relays, lights, sensors and displays, set up on the device's own web page. No code, no app, no cloud account.">
+<link rel="canonical" href="https://zherodius.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zherodius">
+<meta property="og:title" content="Zherodius: turn an ESP32 board into a smart device">
+<meta property="og:description" content="Custom firmware for ESP32 devices. Install from your browser over USB, set up on the device's own web page. No code, no app, no cloud account.">
+<meta property="og:url" content="https://zherodius.com/">
+<meta property="og:image" content="https://zherodius.com/images/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="site.css">
 <style>
@@ -18,7 +26,14 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 .sub { color: var(--soft); margin: 0 0 28px; max-width: 640px; }
 .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding: 64px 0 56px; }
 .hero p.lead { font-size: 20px; color: var(--soft); margin: 0 0 28px; max-width: 560px; }
-.hero .mark { width: 100%; max-width: 320px; justify-self: center; }
+.hero .mark { display: block; width: 100%; max-width: 320px; justify-self: center; }
+.eyebrow { margin: 0 0 12px; color: var(--aqua); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.screens { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.screens figure { margin: 0; }
+.screens img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+.screens figcaption { margin-top: 8px; color: var(--soft); font-size: 15px; text-align: center; }
+@media (max-width: 860px) { .screens { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .screens { grid-template-columns: repeat(2, 1fr); } }
 .row { display: flex; gap: 12px; flex-wrap: wrap; }
 .chips { display: flex; gap: 8px 20px; flex-wrap: wrap; margin-top: 28px; color: var(--soft); font-size: 15px; }
 .chips span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--aqua); margin-right: 8px; vertical-align: middle; }
@@ -48,19 +63,20 @@ details p { color: var(--soft); margin: 10px 0 0; }
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="./"><img src="images/zherodius-logo.svg" alt=""><span>Zherodius</span></a>
-  <nav><a href="#how">How it works</a><a href="#parts">Parts</a><a href="guide.html">Guide</a><a href="install/">Install</a></nav>
+  <a class="brand" href="./"><picture><source srcset="images/zherodius-logo-light.svg" media="(prefers-color-scheme: light)"><img src="images/zherodius-logo.svg" alt=""></picture><span>Zherodius</span></a>
+  <nav><a href="#screens">Screens</a><a href="#how">How it works</a><a href="#parts">Parts</a><a href="guide.html">Guide</a><a href="install/">Install</a></nav>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
     <div>
-      <h1>Firmware for <span class="g">ESP32 boards</span>.</h1>
-      <p class="lead">Zherodius is ready-made firmware for ESP32, ESP32-C3 and ESP32-S3 boards. Install it once over USB from your browser, then configure relays, lights, sensors, displays and buttons from the device's own web interface. No programming, no compiling, no cloud account.</p>
+      <p class="eyebrow">Custom firmware for ESP32 devices</p>
+      <h1>Turn an ESP32 board into a <span class="g">smart device</span>.</h1>
+      <p class="lead">Switch relays and lights, read sensors and show values on a display. Install Zherodius from your browser over USB, then set everything up on the device's own web page. No code, no app, no cloud account.</p>
       <div class="row"><a class="btn main" href="install/">Install</a><a class="btn" href="guide.html">Read the guide</a></div>
       <div class="chips"><span>Local web interface</span><span>No app or account</span><span>MQTT and Home Assistant</span><span>Signed updates</span></div>
     </div>
-    <img class="mark" src="images/zherodius-logo.svg" alt="">
+    <picture class="mark"><source srcset="images/zherodius-logo-light.svg" media="(prefers-color-scheme: light)"><img src="images/zherodius-logo.svg" alt="" style="width:100%"></picture>
   </section>
 
   <section id="what">
@@ -70,6 +86,18 @@ details p { color: var(--soft); margin: 10px 0 0; }
       <div class="card"><h3>Hardware control</h3><p>Relays, dimmable lights, WS2812B colour LEDs, buzzers, character and OLED displays, wired buttons and Bluetooth remotes, and 22 sensor models. Timers, schedules and a chosen state after a power cut.</p></div>
       <div class="card"><h3>Built-in web interface</h3><p>Every device serves its own password-protected interface on your network: live readings, switching, schedules, settings, event log and health.</p></div>
       <div class="card"><h3>Standalone or integrated</h3><p>A device runs on its own. It can also report to Nexternel and to any MQTT broker, with Home Assistant MQTT discovery.</p></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>The device's own page</h2>
+    <p class="sub">Every device has its own page on your network, made for a phone and working on any computer.</p>
+    <div class="screens">
+      <figure><img src="images/screens/home.webp" width="390" height="844" alt="Home: lights, switches and a doorbell"><figcaption>Home</figcaption></figure>
+      <figure><img src="images/screens/status.webp" width="390" height="844" alt="Status: health, restarts and Wi-Fi signal"><figcaption>Status</figcaption></figure>
+      <figure><img src="images/screens/settings.webp" width="390" height="844" alt="Settings: connections, device, security and updates"><figcaption>Settings</figcaption></figure>
+      <figure><img src="images/screens/schedules.webp" width="390" height="844" alt="Schedules: switching on and off by time"><figcaption>Schedules</figcaption></figure>
+      <figure><img src="images/screens/peripherals.webp" width="390" height="844" alt="Add peripheral: every kind of part the device supports"><figcaption>Peripherals</figcaption></figure>
     </div>
   </section>
 
@@ -106,7 +134,7 @@ details p { color: var(--soft); margin: 10px 0 0; }
     <p class="sub">No other system is required. Connect a device only where you need it.</p>
     <div class="grid g3">
       <div class="card"><h3>Web interface</h3><p>Any current browser on a computer, tablet or phone on the same network.</p></div>
-      <div class="card"><h3><a href="https://www.nexternel.com" target="_blank" rel="noopener">Nexternel</a></h3><p>Nexternel is self-hosted control software by Reynsys: dashboards for sensors, switches, cameras and energy readings. A device pairs with a one-time code and can be paired with up to three Nexternel servers.</p></div>
+      <div class="card"><h3><a href="https://www.nexternel.com" target="_blank" rel="noopener">Nexternel</a></h3><p>Nexternel is the self-hosted smart home system by Reynsys: dashboards for lights, switches, sensors, cameras, heating and energy use. A device pairs with a one-time code and can be paired with up to three Nexternel servers.</p></div>
       <div class="card"><h3>MQTT and Home Assistant</h3><p>Any MQTT broker, with optional TLS. With MQTT discovery switched on, Home Assistant adds the device and its parts automatically.</p></div>
     </div>
   </section>
@@ -164,7 +192,7 @@ details p { color: var(--soft); margin: 10px 0 0; }
 
 <footer class="foot"><div class="in">
   <a href="install/">Install</a><a href="guide.html">Guide</a><a href="https://github.com/reynsys/Zherodius/releases" target="_blank" rel="noopener">Releases</a><a href="mailto:support@zherodius.com">support@zherodius.com</a>
-  <span class="c">© 2026 Reynsys</span>
+  <span class="c">Made by <a href="https://www.reynsys.com">Reynsys</a> · <a href="https://www.nexternel.com">Nexternel</a> · © 2026 Reynsys</span>
 </div></footer>
 </body>
 </html>

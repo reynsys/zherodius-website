@@ -6,14 +6,25 @@
   --ink: #eef5f4; --soft: #93a8a6; --off: #34474a; --onblend: #06231a;
   color-scheme: dark;
 }
+/* Light pages follow the visitor's device (29/11/2026): the same two colours, deeper so they read on white. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --aqua: #0a8077; --lime: #5e8a00; --blend: linear-gradient(135deg, #0a8f84, #5e8a00);
+    --good: #1f8a52; --warn: #a86a00; --bad: #c4372a;
+    --page: #f6f9f8; --card: #ffffff; --raised: #eef4f3; --line: #dbe6e4;
+    --ink: #0f1a1b; --soft: #4f6563; --off: #c9d6d4; --onblend: #ffffff; --topbar: rgba(246,249,248,.92);
+    color-scheme: light;
+  }
+}
 html, body { margin: 0; background: var(--page); color: var(--ink); }
 body { font-family: Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.55; }
 a { color: var(--aqua); }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
-.top { position: sticky; top: 0; z-index: 5; background: rgba(12,18,20,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 5; background: var(--topbar, rgba(12,18,20,.92)); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .top .in { max-width: 1040px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 16px; }
 .top .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 19px; margin-right: auto; }
 .top .brand img { width: 34px; height: 34px; }
+.top .brand picture { display: flex; }
 .top nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .top nav a { color: var(--soft); text-decoration: none; font-weight: 600; font-size: 16px; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
