@@ -35,7 +35,7 @@ progress { width: 100%; height: 14px; accent-color: var(--aqua); }
 <main>
   <h1>Install Zherodius</h1>
 
-  <p id="nobrowser" class="note" hidden>This browser cannot reach a board by USB. Use Firefox 151 or newer, Chrome or Edge on a computer.</p>
+  <p id="nobrowser" class="note" hidden>This browser cannot reach a board by USB. Use Chrome, Edge, Opera, or Firefox 151 or newer, on a computer.</p>
 
   <form id="form">
     <h2>1. Your board</h2>
@@ -79,10 +79,11 @@ import { ESPLoader, Transport } from "./esptool-js-0.7.1.js";
 import { checkInstallFile, findSetup, md5 } from "./check.js";
 
 // The boards Zherodius is made for (names as in ZherodiuS firmware/main/board.h, ZH_BOARD_NAME).
-// usb: what the board's USB looks like to the computer. "1a86:7523" = CH340 chip; "own" = the chip's own USB
+// usb: what the board's USB looks like to the computer. "1a86:7523" = CH340 chip; "10c4:ea60" = CP2102 chip; "own" = the chip's own USB
 // (Espressif, 303a); "bridge" = a USB chip on the board (not 303a); no usb = not checked.
 const BOARDS = [
   { id: "wroom32-ch340", name: "ESP32 board with ESP32-WROOM-32 module (USB chip CH340)", chip: "ESP32", usb: "1a86:7523" },
+  { id: "wroom32-cp2102", name: "ESP32 board with ESP32-WROOM-32 module (USB chip CP2102)", chip: "ESP32", usb: "10c4:ea60" },
   { id: "devkitc-32u", name: "ESP32-DevKitC with ESP32-WROOM-32U module", chip: "ESP32" },
   { id: "esp32c3-devkitm-1", name: "ESP32-C3-DevKitM-1 (ESP32-C3-MINI-1 module)", chip: "ESP32-C3", usb: "bridge" },
   { id: "waveshare-esp32c3-zero", name: "Waveshare ESP32-C3-Zero", chip: "ESP32-C3", usb: "own" },

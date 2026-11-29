@@ -23,7 +23,7 @@ nav ol { columns: 2; column-gap: 32px; }
 <body>
 <header class="top"><div class="in">
   <a class="brand" href="./"><img src="images/zherodius-logo.svg" alt=""><span>Zherodius</span></a>
-  <nav><a href="#how">How it works</a><a href="#parts">Parts</a><a href="guide.html" aria-current="page">Guide</a><a href="install/">Install</a></nav>
+  <nav><a href="./#how">How it works</a><a href="./#parts">Parts</a><a href="guide.html" aria-current="page">Guide</a><a href="install/">Install</a></nav>
 </div></header>
 <main>
   <h1>Zherodius guide</h1>
@@ -49,6 +49,7 @@ nav ol { columns: 2; column-gap: 32px; }
     <li>One of these boards:
       <ul>
         <li>ESP32 board with ESP32-WROOM-32 module (USB chip CH340)</li>
+        <li>ESP32 board with ESP32-WROOM-32 module (USB chip CP2102)</li>
         <li>ESP32-DevKitC with ESP32-WROOM-32U module</li>
         <li>ESP32-C3-DevKitM-1 (ESP32-C3-MINI-1 module)</li>
         <li>Waveshare ESP32-C3-Zero</li>
@@ -63,7 +64,7 @@ nav ol { columns: 2; column-gap: 32px; }
   <h2 id="setup">2. Putting Zherodius on a board</h2>
   <p class="note">DRAFT 29/11, not approved yet.</p>
   <h3>Installing</h3>
-  <p>You need a computer with Firefox 151 or newer, Chrome or Edge.</p>
+  <p>You need a computer with Chrome, Edge, Opera, or Firefox 151 or newer. Safari does not work.</p>
   <ol>
     <li>Open <a href="install/" target="_blank" rel="noopener">zherodius.com/install</a>.</li>
     <li><span class="screen">Choose your board</span>.</li>
@@ -241,7 +242,7 @@ nav ol { columns: 2; column-gap: 32px; }
     <li>In Nexternel: <span class="screen">Devices</span> → <span class="screen">Add device</span> → <span class="screen">Zherodius</span>. Type the code. Press <span class="screen">Pair and add</span>. See the <a href="https://www.nexternel.com/guide#devices">Nexternel guide</a>.</li>
   </ol>
   <p>The code works for 5 minutes. <span class="screen">Stop pairing</span> ends it sooner.</p>
-  <p>A board can pair with up to 3 Nexternels. <span class="screen">The most is 3. Unpair one to pair another.</span></p>
+  <p>A board can pair with up to 3 Nexternel servers. <span class="screen">The most is 3. Unpair one to pair another.</span></p>
   <p>To unpair: press <span class="screen">Unpair</span> and the name, then press again.</p>
   <h3>MQTT</h3>
   <ol>

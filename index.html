@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zherodius</title>
-<meta name="description" content="Firmware for ESP32 boards. Relays, sensors, lights and screens, with the device's own page in your browser.">
+<meta name="description" content="Ready-made firmware for ESP32, ESP32-C3 and ESP32-S3 boards: relays, lights, sensors and displays, configured in the device's own web interface.">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="site.css">
 <style>
@@ -56,76 +56,77 @@ details p { color: var(--soft); margin: 10px 0 0; }
   <section class="hero">
     <div>
       <h1>Firmware for <span class="g">ESP32 boards</span>.</h1>
-      <p class="lead">Zherodius turns an ESP32 board into a working device: relays, buttons, sensors, lights and screens. Each device has its own page in your browser.</p>
+      <p class="lead">Zherodius is ready-made firmware for ESP32, ESP32-C3 and ESP32-S3 boards. Install it once over USB from your browser, then configure relays, lights, sensors, displays and buttons from the device's own web interface. No programming, no compiling, no cloud account.</p>
       <div class="row"><a class="btn main" href="install/">Install</a><a class="btn" href="guide.html">Read the guide</a></div>
-      <div class="chips"><span>No app</span><span>No account</span><span>Works in your own network</span><span>Signed updates</span></div>
+      <div class="chips"><span>Local web interface</span><span>No app or account</span><span>MQTT and Home Assistant</span><span>Signed updates</span></div>
     </div>
     <img class="mark" src="images/zherodius-logo.svg" alt="">
   </section>
 
   <section id="what">
-    <h2>What it is</h2>
-    <p class="sub">An ESP32 board is a small computer with Wi-Fi. Zherodius is the program that runs on it.</p>
+    <h2>Overview</h2>
+    <p class="sub">The ESP32 is a Wi-Fi and Bluetooth microcontroller made by Espressif, sold on low-cost development boards. Zherodius turns such a board into a finished device for switching, measuring and display, configured entirely in the browser.</p>
     <div class="grid g3">
-      <div class="card"><h3>On the board</h3><p>Wire a relay, a sensor or a screen to the board. Zherodius drives it, with timers and schedules, also after a power cut.</p></div>
-      <div class="card"><h3>Its own page</h3><p>Open the device's address in any browser: switch, read, set up. Signed in with the device password.</p></div>
-      <div class="card"><h3>On its own, or with others</h3><p>A device works on its own. It can also join Nexternel, or an MQTT system such as Home Assistant.</p></div>
+      <div class="card"><h3>Hardware control</h3><p>Relays, dimmable lights, WS2812B colour LEDs, buzzers, character and OLED displays, wired buttons and Bluetooth remotes, and 22 sensor models. Timers, schedules and a chosen state after a power cut.</p></div>
+      <div class="card"><h3>Built-in web interface</h3><p>Every device serves its own password-protected interface on your network: live readings, switching, schedules, settings, event log and health.</p></div>
+      <div class="card"><h3>Standalone or integrated</h3><p>A device runs on its own. It can also report to Nexternel and to any MQTT broker, with Home Assistant MQTT discovery.</p></div>
     </div>
   </section>
 
   <section id="how">
     <h2>How it works</h2>
-    <p class="sub">From a bare board to a working device.</p>
+    <p class="sub">From a bare board to a working device in three steps.</p>
     <div class="grid g3">
-      <div class="card"><div class="num">1</div><h3>Install</h3><p>Plug the board into a computer by USB. Open the <a href="install/">install page</a> in Firefox, Chrome or Edge, choose your board and press Install.</p></div>
-      <div class="card"><div class="num">2</div><h3>Set up</h3><p>The board opens its own setup Wi-Fi. Join it, give the device a name and a password, and choose your Wi-Fi network.</p></div>
-      <div class="card"><div class="num">3</div><h3>Add parts and use it</h3><p>On the device's page: Add peripheral, choose the model and the pin. The page says which wire goes where.</p></div>
+      <div class="card"><div class="num">1</div><h3>Install</h3><p>Connect the board to a computer by USB and open the <a href="install/" target="_blank" rel="noopener">install page</a>. Choose the board and press Install. The page checks the board and the file's signature before writing.</p></div>
+      <div class="card"><div class="num">2</div><h3>Set up</h3><p>The device starts its own setup Wi-Fi network. Join it, set a device name and password, and connect the device to your 2.4 GHz Wi-Fi network.</p></div>
+      <div class="card"><div class="num">3</div><h3>Add peripherals</h3><p>In the web interface, add each part: choose the model and the GPIO pin. The interface shows which wire goes to which pin.</p></div>
     </div>
   </section>
 
   <section id="parts">
-    <h2>What it can drive</h2>
-    <p class="sub">Each part can be added before it is wired. Each model says if it was tested on a real board or built from the maker's data sheet.</p>
+    <h2>Supported peripherals</h2>
+    <p class="sub">A peripheral can be added before it is wired. Each model is marked either tested on a real board or built from the manufacturer's data sheet.</p>
     <div class="grid g4">
-      <div class="card kind"><h3>Relays</h3><p>On, off, timers, schedules, after a power cut</p></div>
-      <div class="card kind"><h3>Buttons and switches</h3><p>Wired, or Bluetooth buttons and remotes</p></div>
-      <div class="card kind"><h3>Temperature &amp; humidity</h3><p>DS18B20, DHT22, DHT11, BME280, SHT3x, SHT4x, AHT20</p></div>
-      <div class="card kind"><h3>CO₂ &amp; air</h3><p>SCD40 / SCD41, MH-Z19B, Senseair S8, PMS5003, SGP40, ENS160</p></div>
-      <div class="card kind"><h3>Motion &amp; presence</h3><p>PIR motion, HLK-LD2410 radar</p></div>
-      <div class="card kind"><h3>Light, soil, distance</h3><p>BH1750, soil moisture, VL53L0X, HC-SR04</p></div>
-      <div class="card kind"><h3>Energy</h3><p>INA219: DC voltage, current and power</p></div>
-      <div class="card kind"><h3>Lights and buzzers</h3><p>Dimmable lights, WS2812B colour LEDs, buzzers</p></div>
-      <div class="card kind"><h3>Displays</h3><p>2004A, 1602A, SSD1306, SH1106</p></div>
-      <div class="card kind"><h3>Bluetooth sensors</h3><p>BTHome, Xiaomi (pvvx or ATC firmware), Govee, RuuviTag</p></div>
+      <div class="card kind"><h3>Relays</h3><p>On and off, timers, schedules, state after a power cut</p></div>
+      <div class="card kind"><h3>Buttons and switches</h3><p>Wired push buttons and switches, Bluetooth buttons and remotes</p></div>
+      <div class="card kind"><h3>Temperature, humidity, pressure</h3><p>DS18B20, DHT22 / AM2302, DHT11, BME280, BMP280, SHT3x, SHT4x, AHT20</p></div>
+      <div class="card kind"><h3>CO₂ and air quality</h3><p>SCD40 / SCD41, MH-Z19B, Senseair S8, PMS5003, SGP40, ENS160</p></div>
+      <div class="card kind"><h3>Motion and presence</h3><p>PIR motion sensors, HLK-LD2410 / LD2410B radar</p></div>
+      <div class="card kind"><h3>Light, soil, distance</h3><p>BH1750, soil moisture (voltage output), VL53L0X, HC-SR04</p></div>
+      <div class="card kind"><h3>Energy</h3><p>INA219 (DC voltage, current, power), electricity meter pulse reading</p></div>
+      <div class="card kind"><h3>Lights and sound</h3><p>Dimmable lights (PWM), WS2812B colour LEDs, active and passive buzzers</p></div>
+      <div class="card kind"><h3>Displays</h3><p>2004A and 1602A character displays, SSD1306 and SH1106 OLED (128 × 64)</p></div>
+      <div class="card kind"><h3>Bluetooth sensors</h3><p>BTHome, Xiaomi with pvvx or ATC firmware, Govee, RuuviTag</p></div>
     </div>
-    <p style="margin-top:20px"><a href="guide.html#peripherals">All parts in the guide</a></p>
+    <p style="margin-top:20px"><a href="guide.html#peripherals" target="_blank" rel="noopener">Details in the guide</a></p>
   </section>
 
   <section id="with" class="with">
-    <h2>Works with</h2>
-    <p class="sub">A device needs nothing else. Connect it only if you want to.</p>
+    <h2>Integrations</h2>
+    <p class="sub">No other system is required. Connect a device only where you need it.</p>
     <div class="grid g3">
-      <div class="card"><h3>Its own page</h3><p>Any browser on a computer, tablet or phone in the same network.</p></div>
-      <div class="card"><h3><a href="https://www.nexternel.com" target="_blank" rel="noopener">Nexternel</a></h3><p>Pair with a code. Up to 3 Nexternels per device.</p></div>
-      <div class="card"><h3>MQTT and Home Assistant</h3><p>Any MQTT server. Home Assistant finds the device by itself.</p></div>
+      <div class="card"><h3>Web interface</h3><p>Any current browser on a computer, tablet or phone on the same network.</p></div>
+      <div class="card"><h3><a href="https://www.nexternel.com" target="_blank" rel="noopener">Nexternel</a></h3><p>Nexternel is self-hosted control software by Reynsys: dashboards for sensors, switches, cameras and energy readings. A device pairs with a one-time code and can be paired with up to three Nexternel servers.</p></div>
+      <div class="card"><h3>MQTT and Home Assistant</h3><p>Any MQTT broker, with optional TLS. With MQTT discovery switched on, Home Assistant adds the device and its parts automatically.</p></div>
     </div>
   </section>
 
   <section id="need">
     <div class="two">
       <div>
-        <h2>What you need</h2>
+        <h2>Requirements</h2>
         <ul class="plain">
-          <li>A supported ESP32 board</li>
-          <li>A USB cable that carries data, not only power</li>
-          <li>A computer with Firefox 151 or newer, Chrome or Edge, for installing</li>
+          <li>A supported ESP32 board (list on the right)</li>
+          <li>A USB data cable (charge-only cables do not work)</li>
+          <li>For installing: a computer with Chrome, Edge, Opera, or Firefox 151 or newer. Safari is not supported.</li>
           <li>A 2.4 GHz Wi-Fi network</li>
         </ul>
       </div>
       <div>
-        <h2>Boards</h2>
+        <h2>Supported boards</h2>
         <ul class="plain">
           <li>ESP32 board with ESP32-WROOM-32 module (USB chip CH340)</li>
+          <li>ESP32 board with ESP32-WROOM-32 module (USB chip CP2102)</li>
           <li>ESP32-DevKitC with ESP32-WROOM-32U module</li>
           <li>ESP32-C3-DevKitM-1 (ESP32-C3-MINI-1 module)</li>
           <li>Waveshare ESP32-C3-Zero</li>
@@ -136,27 +137,27 @@ details p { color: var(--soft); margin: 10px 0 0; }
   </section>
 
   <section id="safe">
-    <h2>Safe by design</h2>
+    <h2>Security</h2>
     <div class="grid g3" style="margin-top:20px">
-      <div class="card"><h3>Device password</h3><p>Only you sign in to the device's page.</p></div>
-      <div class="card"><h3>Signed updates</h3><p>A device takes only Zherodius files signed by us and made for its exact board.</p></div>
-      <div class="card"><h3>Backup and restore</h3><p>Save a device's settings to a file and put them back.</p></div>
+      <div class="card"><h3>Password protection</h3><p>The web interface requires the device password you set during setup.</p></div>
+      <div class="card"><h3>Signed firmware</h3><p>A device installs only updates signed by Reynsys and built for its exact board. Updates over the network or from a file.</p></div>
+      <div class="card"><h3>Backup and restore</h3><p>Export a device's settings to a file and restore them later. Passwords and pairings are not included in the file.</p></div>
     </div>
   </section>
 
   <section id="questions">
     <h2>Questions</h2>
     <div style="margin-top:20px">
-      <details><summary>Does it need the internet?</summary><p>No. Switches, readings and the device's page work in your own network. The internet is used to find updates and, unless you choose a time server in your network, to set the clock for schedules.</p></details>
-      <details><summary>Do I need Nexternel?</summary><p>No. A device works on its own. Nexternel and MQTT are choices.</p></details>
-      <details><summary>My board is not in the list.</summary><p>Email <a href="mailto:support@zherodius.com">support@zherodius.com</a> with the board's name, or a photo of the front and back.</p></details>
-      <details><summary>I lost the setup password.</summary><p>Plug the board in, open the install page and press Show setup password. See the <a href="guide.html#setup">guide</a>.</p></details>
+      <details><summary>Does it need the internet?</summary><p>No. Switching, readings and the web interface work within your own network. The internet is used to check for updates and, unless you set a time server on your network, to set the clock for schedules.</p></details>
+      <details><summary>Do I need Nexternel?</summary><p>No. A device works on its own. Nexternel and MQTT are optional.</p></details>
+      <details><summary>My board is not in the list.</summary><p>Email <a href="mailto:support@zherodius.com">support@zherodius.com</a> with the board's name, or a photo of its front and back.</p></details>
+      <details><summary>I lost the setup password.</summary><p>Connect the board by USB, open the install page and press Show setup password. See the <a href="guide.html#setup" target="_blank" rel="noopener">guide</a>.</p></details>
     </div>
   </section>
 
   <section class="cta">
-    <h2>Ready?</h2>
-    <p class="sub">Plug in a board and install Zherodius.</p>
+    <h2>Get started</h2>
+    <p class="sub">Connect a board and install Zherodius from your browser.</p>
     <div class="row"><a class="btn main" href="install/">Install</a><a class="btn" href="guide.html">Read the guide</a></div>
   </section>
 </main>
