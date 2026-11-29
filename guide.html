@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zherodius guide</title>
 <meta name="description" content="How to set up and use Zherodius.">
-<link rel="icon" type="image/png" href="images/reynsys-logo.png">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="site.css">
 <style>
-:root { --ink: #1d1f23; --soft: #4a4d53; --line: #e6e7ea; --red: #b3141a; }
-html, body { margin: 0; background: #fff; color: var(--ink); }
-body { font-family: Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.55; }
 main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
 h1 { font-size: 32px; margin: 0 0 24px; }
 h2 { font-size: 24px; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
 h3 { font-size: 18px; margin: 28px 0 8px; }
-a { color: var(--red); }
 ol, ul { padding-left: 24px; }
 li { margin: 4px 0; }
 nav ol { columns: 2; column-gap: 32px; }
 @media (max-width: 520px) { nav ol { columns: 1; } }
 .screen { font-weight: 600; }
-.note { border-left: 3px solid var(--red); padding: 4px 0 4px 14px; margin: 16px 0; color: var(--soft); }
+.note { border-left: 3px solid var(--aqua); padding: 4px 0 4px 14px; margin: 16px 0; color: var(--soft); }
 </style>
 </head>
 <body>
+<header class="top"><div class="in">
+  <a class="brand" href="./"><img src="images/zherodius-logo.svg" alt=""><span>Zherodius</span></a>
+  <nav><a href="#how">How it works</a><a href="#parts">Parts</a><a href="guide.html" aria-current="page">Guide</a><a href="install/">Install</a></nav>
+</div></header>
 <main>
   <h1>Zherodius guide</h1>
   <p>Words in <span class="screen">bold</span> are the words on the screen.</p>
@@ -156,7 +157,7 @@ nav ol { columns: 2; column-gap: 32px; }
     <li><span class="screen">Tested on a real board</span>: we tried this part on a board and it works.</li>
     <li><span class="screen">Built from the data sheet, not yet tested</span>: we built it from the maker's data sheet. We have not tried the part itself yet.</li>
   </ul>
-  <p class="note">Using a part that is not yet tested? Please tell us how it works: email <a href="mailto:support@reynsys.com">support@reynsys.com</a> with the model, your board, and what works or does not.</p>
+  <p class="note">Using a part that is not yet tested? Please tell us how it works: email <a href="mailto:support@zherodius.com">support@zherodius.com</a> with the model, your board, and what works or does not.</p>
 
   <h2 id="readings">5. Readings</h2>
   <p>Readings are on <span class="screen">Home</span> → <span class="screen">Sensors</span>. Each sensor shows its name, its main reading, and its other readings below.</p>
@@ -303,8 +304,11 @@ nav ol { columns: 2; column-gap: 32px; }
   </ul>
 
   <h2 id="help">10. Help</h2>
-  <p>Email <a href="mailto:support@reynsys.com">support@reynsys.com</a>.</p>
-  <p><a href="/">Back to Zherodius</a></p>
+  <p>Email <a href="mailto:support@zherodius.com">support@zherodius.com</a>.</p>
 </main>
+<footer class="foot"><div class="in">
+  <a href="install/">Install</a><a href="guide.html">Guide</a><a href="https://github.com/reynsys/Zherodius/releases" target="_blank" rel="noopener">Releases</a><a href="mailto:support@zherodius.com">support@zherodius.com</a>
+  <span class="c">© 2026 Reynsys</span>
+</div></footer>
 </body>
 </html>

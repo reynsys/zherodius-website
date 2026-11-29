@@ -5,32 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Zherodius</title>
 <meta name="description" content="Put Zherodius on a board by USB.">
-<link rel="icon" type="image/png" href="../images/reynsys-logo.png">
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+<link rel="stylesheet" href="../site.css">
 <style>
-:root { --ink: #1d1f23; --soft: #4a4d53; --line: #e6e7ea; --red: #b3141a; }
-html, body { margin: 0; background: #fff; color: var(--ink); }
-body { font-family: Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.55; }
 main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
 h1 { font-size: 32px; margin: 0 0 24px; }
 h2 { font-size: 20px; margin: 32px 0 8px; }
-a { color: var(--red); }
 fieldset { border: 0; margin: 0; padding: 0; }
-select { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
-button { font: inherit; font-weight: 600; padding: 10px 22px; border-radius: 8px; border: 1px solid var(--red); background: var(--red); color: #fff; cursor: pointer; }
-button.plain { background: #fff; color: var(--red); }
+select { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); }
+button { font: inherit; font-weight: 700; padding: 11px 24px; border-radius: 10px; border: 0; background: var(--blend); color: var(--onblend); cursor: pointer; }
+button.plain { background: var(--raised); color: var(--ink); border: 1px solid var(--line); }
 button:disabled { opacity: .5; cursor: default; }
 .row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
 .soft { color: var(--soft); }
-.note { border-left: 3px solid var(--red); padding: 4px 0 4px 14px; margin: 16px 0; }
-progress { width: 100%; height: 14px; accent-color: var(--red); }
+.note { border-left: 3px solid var(--aqua); padding: 4px 0 4px 14px; margin: 16px 0; }
+progress { width: 100%; height: 14px; accent-color: var(--aqua); }
 #result dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 16px 0; font-size: 20px; }
 #result dt { color: var(--soft); }
 #result dd { margin: 0; font-weight: 700; letter-spacing: .02em; word-break: break-all; }
 [hidden] { display: none !important; }
-@media print { body * { visibility: hidden; } #result, #result * { visibility: visible; } #result .row, #result .next { display: none; } #result { position: absolute; top: 0; left: 0; } }
+@media print { html, body { background: #fff; } #result, #result * { color: #000 !important; } body * { visibility: hidden; } #result, #result * { visibility: visible; } #result .row, #result .next { display: none; } #result { position: absolute; top: 0; left: 0; } }
 </style>
 </head>
 <body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../images/zherodius-logo.svg" alt=""><span>Zherodius</span></a>
+  <nav><a href="../#how">How it works</a><a href="../#parts">Parts</a><a href="../guide.html">Guide</a><a href="../install/" aria-current="page">Install</a></nav>
+</div></header>
 <main>
   <h1>Install Zherodius</h1>
 
@@ -68,6 +69,10 @@ progress { width: 100%; height: 14px; accent-color: var(--red); }
     <p class="next">Next: join this Wi-Fi. The setup page opens. <a href="../guide.html#setup" target="_blank" rel="noopener">Guide</a></p>
   </div>
 </main>
+<footer class="foot"><div class="in">
+  <a href="../install/">Install</a><a href="../guide.html">Guide</a><a href="https://github.com/reynsys/Zherodius/releases" target="_blank" rel="noopener">Releases</a><a href="mailto:support@zherodius.com">support@zherodius.com</a>
+  <span class="c">© 2026 Reynsys</span>
+</div></footer>
 
 <script type="module">
 import { ESPLoader, Transport } from "./esptool-js-0.7.1.js";
