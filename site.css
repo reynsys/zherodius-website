@@ -1,6 +1,6 @@
-/* Zherodius colours (ZherodiuS docs/colours.md, chosen by Rey 15/11/2026), the same as the device pages */
+/* Zherodius colours (ZherodiuS docs/colours.md; blend chosen by Rey 01/12/2026), the same as the device pages */
 :root {
-  --aqua: #2fe6d8; --lime: #c6f432; --blend: linear-gradient(135deg, #2fe6d8, #c6f432);
+  --aqua: #22d3ee; --lime: #a3e635; --blend: linear-gradient(135deg, #22d3ee, #a3e635);
   --good: #4fd18b; --warn: #f3c14e; --bad: #ff7b6b;
   --page: #0c1214; --card: #151d1f; --raised: #1d2729; --line: #283436;
   --ink: #eef5f4; --soft: #93a8a6; --off: #34474a; --onblend: #06231a;
@@ -9,7 +9,7 @@
 /* Light pages follow the visitor's device (29/11/2026): the same two colours, deeper so they read on white. */
 @media (prefers-color-scheme: light) {
   :root {
-    --aqua: #0a8077; --lime: #5e8a00; --blend: linear-gradient(135deg, #0a8f84, #5e8a00);
+    --aqua: #0e7f9a; --lime: #4d7c0f; --blend: linear-gradient(135deg, #0e7f9a, #4d7c0f);
     --good: #1f8a52; --warn: #a86a00; --bad: #c4372a;
     --page: #f6f9f8; --card: #ffffff; --raised: #eef4f3; --line: #dbe6e4;
     --ink: #0f1a1b; --soft: #4f6563; --off: #c9d6d4; --onblend: #ffffff; --topbar: rgba(246,249,248,.92);
