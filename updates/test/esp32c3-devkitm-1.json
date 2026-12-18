@@ -1,1 +1,0 @@
-{"version":"2.7.7","url":"https://zherodius.com/updates/test/zherodius-esp32c3-devkitm-1-2.7.7.bin","url2":"https://github.com/reynsys/Zherodius/releases/download/v2.7.7/zherodius-esp32c3-devkitm-1-2.7.7.bin","notes":"Safer device password: 12 to 64 characters, not a well-known one (existing passwords keep working). The device page is harder to copy."}
