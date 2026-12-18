@@ -89,7 +89,7 @@ nav ol { columns: 2; column-gap: 32px; }
       <ul>
         <li><span class="screen">Device name</span>: for example Kitchen lights.</li>
         <li><span class="screen">Address name</span>: filled in from the name. Small letters, digits and dashes. The page's address is shown below it, for example <span class="screen">http://kitchen-lights.local</span>.</li>
-        <li><span class="screen">Device password</span>: <span class="screen">8 to 64 characters.</span> Then <span class="screen">Password again</span>.</li>
+        <li><span class="screen">Device password</span>: <span class="screen">12 to 64 characters.</span> Not a well-known password, and not the same few characters over and over. Then <span class="screen">Password again</span>.</li>
       </ul>
       Press <span class="screen">Next</span>.</li>
     <li><span class="screen">Wi-Fi network</span>: pick the network the board will use. <span class="screen">2.4 GHz only.</span> Type its password and press <span class="screen">Connect</span>.<br>
@@ -258,10 +258,11 @@ nav ol { columns: 2; column-gap: 32px; }
   <h3>Device password</h3>
   <ol>
     <li>Settings → <span class="screen">Device password</span>.</li>
-    <li>Type the <span class="screen">Current password</span>, the <span class="screen">New password</span> (<span class="screen">8 to 64 characters.</span>) and the <span class="screen">New password again</span>.</li>
+    <li>Type the <span class="screen">Current password</span>, the <span class="screen">New password</span> (<span class="screen">12 to 64 characters.</span> Not a well-known password, and not the same few characters over and over) and the <span class="screen">New password again</span>.</li>
     <li>Press <span class="screen">Change password</span>.</li>
   </ol>
   <p><span class="screen">Too many wrong tries.</span>: wait the seconds shown, then try again.</p>
+  <p>A password chosen before version 2.7.7 keeps working. The new rule applies when a password is chosen or changed.</p>
   <h3>Firmware</h3>
   <p>The board looks for a new version by itself once a day (<span class="screen">Automatic update check</span>). It never installs by itself.</p>
   <ol>
@@ -277,6 +278,13 @@ nav ol { columns: 2; column-gap: 32px; }
     <li><span class="screen">Choose backup file</span> → <span class="screen">Restore from this file</span>. <span class="screen">Replaces the current settings. The device restarts.</span></li>
   </ul>
   <p>A backup from a different board brings everything except its peripherals and schedules.</p>
+  <h3>A lost or stolen board</h3>
+  <p>Anyone holding a board can read its Wi-Fi password and its MQTT login from the board's memory. The device password cannot be read.</p>
+  <ol>
+    <li>Remove the board where it is paired, for example in Nexternel: <span class="screen">Devices</span> → the board → <span class="screen">Remove device</span>.</li>
+    <li>Change the Wi-Fi password on your router, and the MQTT login if the board used one.</li>
+  </ol>
+  <p>Boards outdoors are easiest to take. If your router has a guest Wi-Fi, put your devices on it.</p>
   <h3>Restart or factory reset</h3>
   <p>Settings → <span class="screen">Restart or factory reset</span>.</p>
   <ul>
