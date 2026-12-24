@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zherodius guide</title>
-<meta name="description" content="How to set up and use Zherodius.">
+<title>Zherodius guide: install and set up ESP32 firmware</title>
+<meta name="description" content="How to put Zherodius on an ESP32 board, set it up on its own web page, and add relays, lights, sensors, displays, schedules, MQTT and Nexternel.">
+<link rel="canonical" href="https://zherodius.com/guide.html">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="site.css">
 <style>
@@ -22,7 +23,8 @@ nav ol { columns: 2; column-gap: 32px; }
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="./"><picture><source srcset="images/zherodius-logo-light.svg" media="(prefers-color-scheme: light)"><img src="images/zherodius-logo.svg" alt=""></picture><span>Zherodius</span></a>
+  <a class="brand" href="./"><img src="images/zherodius-logo-light.svg" alt=""><span>Zherodius</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" onclick="const t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))">Menu</button>
   <nav><a href="./#how">How it works</a><a href="./#parts">Parts</a><a href="guide.html" aria-current="page">Guide</a><a href="install/">Install</a></nav>
 </div></header>
 <main>

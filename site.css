@@ -1,26 +1,17 @@
-/* Zherodius colours (ZherodiuS docs/colours.md; blend chosen by Rey 01/12/2026), the same as the device pages */
+/* Zherodius colours (ZherodiuS docs/colours.md), the same as the device pages */
 :root {
-  --aqua: #22d3ee; --lime: #a3e635; --blend: linear-gradient(135deg, #22d3ee, #a3e635);
-  --good: #4fd18b; --warn: #f3c14e; --bad: #ff7b6b;
-  --page: #0c1214; --card: #151d1f; --raised: #1d2729; --line: #283436;
-  --ink: #eef5f4; --soft: #93a8a6; --off: #34474a; --onblend: #06231a;
-  color-scheme: dark;
+  --aqua: #0e7f9a; --lime: #4d7c0f; --blend: linear-gradient(135deg, #0e7f9a, #4d7c0f);
+  --good: #1f8a52; --warn: #a86a00; --bad: #c4372a;
+  --page: #f6f9f8; --card: #ffffff; --raised: #eef4f3; --line: #dbe6e4;
+  --ink: #0f1a1b; --soft: #4f6563; --off: #c9d6d4; --onblend: #ffffff;
+  color-scheme: light;
 }
-/* Light pages follow the visitor's device (29/11/2026): the same two colours, deeper so they read on white. */
-@media (prefers-color-scheme: light) {
-  :root {
-    --aqua: #0e7f9a; --lime: #4d7c0f; --blend: linear-gradient(135deg, #0e7f9a, #4d7c0f);
-    --good: #1f8a52; --warn: #a86a00; --bad: #c4372a;
-    --page: #f6f9f8; --card: #ffffff; --raised: #eef4f3; --line: #dbe6e4;
-    --ink: #0f1a1b; --soft: #4f6563; --off: #c9d6d4; --onblend: #ffffff; --topbar: rgba(246,249,248,.92);
-    color-scheme: light;
-  }
-}
+/* The site is light only (Rey 24/12/2026), like nexternel.com and the device pages since Zherodius 2.7.8. */
 html, body { margin: 0; background: var(--page); color: var(--ink); }
 body { font-family: Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.55; }
 a { color: var(--aqua); }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
-.top { position: sticky; top: 0; z-index: 5; background: var(--topbar, rgba(12,18,20,.92)); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--line); }
 .top .in { max-width: 1040px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 16px; }
 .top .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 19px; margin-right: auto; }
 .top .brand img { width: 34px; height: 34px; }
@@ -35,4 +26,13 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 .foot .in { max-width: 1040px; margin: 0 auto; padding: 24px 16px 40px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .foot a { color: var(--soft); }
 .foot .c { margin-left: auto; }
-@media (max-width: 560px) { .top nav { gap: 12px; } .top .brand span { display: none; } .foot .c { margin-left: 0; } }
+.menu-btn { display: none; font: inherit; font-weight: 600; font-size: 16px; color: var(--ink); background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 7px 14px; cursor: pointer; }
+/* Phone: one row (logo + Menu); the links open below it, the same as nexternel.com. */
+@media (max-width: 720px) {
+  .top .in { flex-wrap: wrap; }
+  .menu-btn { display: block; }
+  .top nav { display: none; width: 100%; flex-direction: column; gap: 0; padding: 4px 0 8px; }
+  .top.open nav { display: flex; }
+  .top nav a { padding: 12px 4px; border-top: 1px solid var(--line); font-size: 17px; }
+  .foot .c { margin-left: 0; }
+}

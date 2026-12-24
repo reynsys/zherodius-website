@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install Zherodius</title>
-<meta name="description" content="Put Zherodius on a board by USB.">
+<title>Install Zherodius on an ESP32 board from your browser</title>
+<meta name="description" content="Put the free Zherodius firmware on an ESP32, ESP32-C3 or ESP32-S3 board by USB, straight from Chrome, Edge, Opera or Firefox 151 or newer on a computer.">
+<link rel="canonical" href="https://zherodius.com/install/">
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 <link rel="stylesheet" href="../site.css">
 <style>
-main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
+main { max-width: 1040px; margin: 0 auto; padding: 48px 16px; }
+main > * { max-width: 680px; }
 h1 { font-size: 32px; margin: 0 0 24px; }
 h2 { font-size: 20px; margin: 32px 0 8px; }
 fieldset { border: 0; margin: 0; padding: 0; }
@@ -29,7 +31,8 @@ progress { width: 100%; height: 14px; accent-color: var(--aqua); }
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="../"><picture><source srcset="../images/zherodius-logo-light.svg" media="(prefers-color-scheme: light)"><img src="../images/zherodius-logo.svg" alt=""></picture><span>Zherodius</span></a>
+  <a class="brand" href="../"><img src="../images/zherodius-logo-light.svg" alt=""><span>Zherodius</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" onclick="const t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))">Menu</button>
   <nav><a href="../#how">How it works</a><a href="../#parts">Parts</a><a href="../guide.html">Guide</a><a href="../install/" aria-current="page">Install</a></nav>
 </div></header>
 <main>
