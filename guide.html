@@ -9,16 +9,76 @@
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="site.css">
 <style>
-main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
-h1 { font-size: 32px; margin: 0 0 24px; }
-h2 { font-size: 24px; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
-h3 { font-size: 18px; margin: 28px 0 8px; }
-ol, ul { padding-left: 24px; }
-li { margin: 4px 0; }
-nav ol { columns: 2; column-gap: 32px; }
-@media (max-width: 520px) { nav ol { columns: 1; } }
-.screen { font-weight: 600; }
-.note { border-left: 3px solid var(--aqua); padding: 4px 0 4px 14px; margin: 16px 0; color: var(--soft); }
+/* The guide is wider than the other pages: top bar and footer line up with it (the same layout as the Nexternel guide). */
+.top .in, .foot .in { max-width: 1480px; padding-inline: 24px; }
+.guide { max-width: 1480px; margin: 0 auto; padding: 32px 24px 24px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
+.side { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; }
+.chapters { font-size: 15px; }
+.chapters > summary { display: none; }
+.chapters ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+.chapters > ol > li { counter-increment: ch; }
+.chapters a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--soft); text-decoration: none; }
+.chapters > ol > li > a::before { content: counter(ch) ". "; }
+.chapters a:hover { background: var(--raised); color: var(--ink); }
+.chapters a[aria-current] { background: var(--raised); color: var(--ink); font-weight: 700; }
+.chapters ol ol { margin: 2px 0 6px 18px; }
+.chapters ol ol a { padding: 4px 10px; font-size: 14px; }
+.chapters .list-title { margin: 0 0 8px 10px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.text { max-width: 1140px; min-width: 0; }
+.eyebrow { margin: 0 0 8px; color: var(--aqua); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+h1 { font-size: clamp(30px, 5vw, 42px); margin: 0 0 8px; letter-spacing: -.02em; }
+h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.01em; }
+h3 { font-size: 22px; margin: 0 0 10px; }
+.lead { font-size: 19px; color: var(--soft); margin: 0 0 24px; }
+.chapter, .part, .step { scroll-margin-top: 80px; }
+.chapter + .chapter { margin-top: 72px; padding-top: 40px; border-top: 2px solid var(--line); }
+figure.todo { border: 2px dashed var(--line); border-radius: 12px; padding: 24px; color: var(--soft); }
+/* Computer-screen pictures (the install page) get a wider column than the phone-size device page */
+.step.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
+.step figure.todo { align-self: stretch; display: grid; place-items: center; text-align: center; }
+.part { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 32px; }
+.about .card h4 { margin: 0 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+.about .card p, .about .card ul { margin: 0; }
+.about .card ul { padding-left: 20px; }
+/* One step: what the screen is and what to do on the left, the picture of the device page on the right */
+.step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 48px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); }
+.step:first-of-type { border-top: 0; }
+.step .no { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--soft); letter-spacing: .04em; text-transform: uppercase; }
+.step .is { margin: 0 0 12px; color: var(--soft); }
+.step ol { margin: 0; padding-left: 22px; }
+.step li { margin: 8px 0; }
+.step li::marker { font-weight: 700; }
+ul.groups { margin: 8px 0 0; padding-left: 20px; }
+ul.groups li { margin: 8px 0; }
+.step .later { margin: 14px 0 0; font-size: 15px; color: var(--soft); }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0,0,0,.10); }
+/* Words that are on the screen look like a small grey button label */
+.ui { display: inline; font-size: .92em; font-weight: 600; white-space: nowrap; padding: 1px 7px; border-radius: 6px; background: var(--raised); border: 1px solid var(--line); color: var(--ink); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ui.long { white-space: normal; }
+.path { white-space: normal; }
+.box { border: 1px solid var(--line); border-left: 4px solid var(--ink); background: var(--card); border-radius: 10px; padding: 14px 18px; margin: 24px 0; }
+.box h4 { margin: 0 0 4px; font-size: 17px; }
+.box p { margin: 0; }
+.next { display: flex; justify-content: flex-end; margin: 32px 0 0; }
+@media (max-width: 1100px) { .step { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px; } }
+@media (max-width: 860px) {
+  .step.wide { grid-template-columns: minmax(0, 1fr); }
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 16px 24px; }
+  .side { position: static; max-height: none; }
+  .chapters { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 4px 8px; }
+  .chapters > summary { display: flex; justify-content: space-between; cursor: pointer; padding: 10px; font-weight: 700; list-style: none; }
+  .chapters > summary::-webkit-details-marker { display: none; }
+  .chapters > summary::after { content: "▾"; color: var(--soft); }
+  .chapters[open] > summary::after { content: "▴"; }
+  .chapters .list-title { display: none; }
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .step { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .step figure { max-width: 320px; }
+  h2 { font-size: 26px; }
+}
 </style>
 </head>
 <body>
@@ -27,15 +87,27 @@ nav ol { columns: 2; column-gap: 32px; }
   <button class="menu-btn" type="button" aria-expanded="false" onclick="const t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))">Menu</button>
   <nav><a href="./#how">How it works</a><a href="./#parts">Parts</a><a href="guide.html" aria-current="page">Guide</a><a href="install/">Install</a></nav>
 </div></header>
-<main>
-  <h1>Zherodius guide</h1>
-  <p>Words in <span class="screen">bold</span> are the words on the screen.</p>
 
-  <nav>
+<div class="guide">
+  <div class="side"><details class="chapters" open>
+    <summary>Chapters</summary>
+    <p class="list-title">Zherodius guide</p>
     <ol>
       <li><a href="#need">What you need</a></li>
-      <li><a href="#setup">Putting Zherodius on a board</a></li>
-      <li><a href="#page">The device page</a></li>
+      <li><a href="#setup">Putting Zherodius on a board</a>
+        <ol>
+          <li><a href="#setup-install">Install</a></li>
+          <li><a href="#setup-page">The setup page</a></li>
+          <li><a href="#setup-lost">Lost the setup password</a></li>
+        </ol>
+      </li>
+      <li><a href="#page">The device page</a>
+        <ol>
+          <li><a href="#page-wifi">Change the Wi-Fi network</a></li>
+          <li><a href="#page-name">Device name</a></li>
+          <li><a href="#page-time">Date and time</a></li>
+        </ol>
+      </li>
       <li><a href="#peripherals">Peripherals</a></li>
       <li><a href="#readings">Readings</a></li>
       <li><a href="#switching">Buttons, relays and schedules</a></li>
@@ -44,281 +116,650 @@ nav ol { columns: 2; column-gap: 32px; }
       <li><a href="#log">Event log and Health</a></li>
       <li><a href="#help">Help</a></li>
     </ol>
-  </nav>
+  </details></div>
 
-  <h2 id="need">1. What you need</h2>
-  <ul>
-    <li>One of these boards:
-      <ul>
-        <li>ESP32 board with ESP32-WROOM-32 module (USB chip CH340)</li>
-        <li>ESP32 board with ESP32-WROOM-32 module (USB chip CP2102)</li>
-        <li>ESP32-DevKitC with ESP32-WROOM-32U module</li>
-        <li>ESP32-C3-DevKitM-1 (ESP32-C3-MINI-1 module)</li>
-        <li>Waveshare ESP32-C3-Zero</li>
-        <li>Waveshare ESP32-S3-Zero</li>
+  <main class="text">
+    <h1>Zherodius guide</h1>
+    <p class="lead">Zherodius turns an ESP32 board into a finished device: it switches relays and lights, reads sensors and shows values on a display. This guide goes from a bare board to a working device, then through every screen of the device page.</p>
+
+    <section class="chapter" id="need">
+      <p class="eyebrow">Chapter 1</p>
+      <h2>What you need</h2>
+      <p class="lead">A supported board, a USB cable and a computer to install from. Everything after that happens on the device's own page.</p>
+      <div class="about">
+        <div class="card"><h4>A board</h4><ul>
+          <li>ESP32 board with ESP32-WROOM-32 module (USB chip CH340)</li>
+          <li>ESP32 board with ESP32-WROOM-32 module (USB chip CP2102)</li>
+          <li>ESP32-DevKitC with ESP32-WROOM-32U module</li>
+          <li>ESP32-C3-DevKitM-1 (ESP32-C3-MINI-1 module)</li>
+          <li>Waveshare ESP32-C3-Zero</li>
+          <li>Waveshare ESP32-S3-Zero</li>
+        </ul></div>
+        <div class="card"><h4>To install</h4><ul>
+          <li>A USB cable that carries data, not only power</li>
+          <li>A computer with Chrome, Edge, Opera, or Firefox 151 or newer. Safari does not work.</li>
+        </ul></div>
+        <div class="card"><h4>To use it</h4><ul>
+          <li>A 2.4 GHz Wi-Fi network</li>
+          <li>A browser on a computer, tablet or phone</li>
+        </ul></div>
+      </div>
+      <p>Your board is not in the list? Email <a href="mailto:support@zherodius.com">support@zherodius.com</a> with the board's name, or a photo of its front and back.</p>
+    </section>
+
+    <section class="chapter" id="setup">
+      <p class="eyebrow">Chapter 2</p>
+      <h2>Putting Zherodius on a board</h2>
+      <p class="lead">Two parts: install Zherodius from the install page, then give the device a name, a password and your Wi-Fi on its setup page.</p>
+      <div class="about">
+        <div class="card"><h4>What it does</h4><p>Puts Zherodius on the board and connects it to your Wi-Fi.</p></div>
+        <div class="card"><h4>When</h4><p>Once for each new board, and again after a factory reset.</p></div>
+        <div class="card"><h4>Have ready</h4><ul><li>The board and a USB data cable</li><li>A computer with Chrome, Edge, Opera, or Firefox 151 or newer</li><li>Your Wi-Fi name and password</li></ul></div>
+      </div>
+
+      <section class="part" id="setup-install">
+        <h3>Install</h3>
+        <div class="box"><h4>Everything on the board is erased.</h4><p>Whatever was on the board before is replaced by Zherodius.</p></div>
+        <div class="step wide">
+          <div>
+            <p class="no">Step 1 of 4</p>
+            <h3>Install Zherodius</h3>
+            <ol>
+              <li>Open <a href="install/" target="_blank" rel="noopener">zherodius.com/install</a> on the computer.</li>
+              <li>Under <span class="ui">1. Your board</span>, open <span class="ui">Choose your board</span>.</li>
+            </ol>
+          </div>
+          <figure><img src="images/guide/zh-install-page.webp" width="1280" height="540" alt="The Install Zherodius page, with Choose your board marked" loading="lazy"></figure>
+        </div>
+        <div class="step wide">
+          <div>
+            <p class="no">Step 2 of 4</p>
+            <h3>Your board</h3>
+            <ol>
+              <li>Choose your board from the list.</li>
+              <li>Plug the board into the computer by USB.</li>
+              <li>Press <span class="ui">Install</span>.</li>
+            </ol>
+          </div>
+          <figure><img src="images/guide/zh-install-chosen.webp" width="1280" height="540" alt="A board chosen, with Install marked" loading="lazy"></figure>
+        </div>
+        <div class="step wide">
+          <div>
+            <p class="no">Step 3 of 4</p>
+            <h3>The browser asks for the device</h3>
+            <ol>
+              <li>The browser opens a small window with the USB devices it can see.</li>
+              <li>Choose the board in that window and confirm.</li>
+              <li>The page checks the board and the file's signature, then writes Zherodius.</li>
+            </ol>
+          </div>
+          <figure class="todo">The browser's own window. It looks different in each browser.</figure>
+        </div>
+        <div class="step wide">
+          <div>
+            <p class="no">Step 4 of 4</p>
+            <h3>Installed</h3>
+            <ol>
+              <li>The page shows the board's <span class="ui">Setup Wi-Fi</span> and its <span class="ui">Password</span>.</li>
+              <li>Write them down, or press <span class="ui">Copy</span> or <span class="ui">Print</span>. Each board has its own.</li>
+            </ol>
+            <p class="later">Next: join this Wi-Fi. The setup page opens.</p>
+          </div>
+          <figure><img src="images/guide/zh-install-done.webp" width="1280" height="540" alt="Installed: the Setup Wi-Fi and Password marked" loading="lazy"></figure>
+        </div>
+      </section>
+
+      <section class="part" id="setup-page">
+        <h3>The setup page</h3>
+        <p>Power the board. It opens its own setup Wi-Fi: <span class="ui">Zherodius-</span> and 6 characters, for example <span class="ui">Zherodius-9250E4</span>. Join that Wi-Fi with a phone or computer, using the password from the install page. The setup page opens. If it does not, open <span class="ui">192.168.4.1</span>.</p>
+        <div class="step">
+          <div>
+            <p class="no">Step 1 of 4</p>
+            <h3>Set up your Zherodius</h3>
+            <p class="is">Shows the board and the Zherodius version, and the three steps.</p>
+            <ol><li>Press <span class="ui">Start</span>.</li></ol>
+          </div>
+          <figure><img src="images/guide/zh-setup-start.webp" width="390" height="370" alt="Set up your Zherodius, with Start marked" loading="lazy"></figure>
+        </div>
+        <div class="step">
+          <div>
+            <p class="no">Step 2 of 4</p>
+            <h3>Name and password</h3>
+            <ol>
+              <li><span class="ui">Device name</span>: for example Kitchen lights.</li>
+              <li><span class="ui">Address name</span>: filled in from the name. Small letters, digits and dashes. The page's address is shown below it, for example <span class="ui">http://kitchen-lights.local</span>.</li>
+              <li><span class="ui">Device password</span>: <span class="ui">12 to 64 characters.</span> Not a well-known password, and not the same few characters over and over. Then <span class="ui">Password again</span>.</li>
+              <li>Press <span class="ui">Next</span>.</li>
+            </ol>
+          </div>
+          <figure><img src="images/guide/zh-setup-name.webp" width="390" height="651" alt="Name and password filled in, with Next marked" loading="lazy"></figure>
+        </div>
+        <div class="step">
+          <div>
+            <p class="no">Step 3 of 4</p>
+            <h3>Wi-Fi network</h3>
+            <ol>
+              <li>Pick the network the board will use. <span class="ui">2.4 GHz only.</span></li>
+              <li>Type its password.</li>
+              <li>Press <span class="ui">Connect</span>.</li>
+            </ol>
+            <p class="later">Not in the list: <span class="ui">Scan again</span>, or <span class="ui">Type the Wi-Fi name</span>.</p>
+          </div>
+          <figure><img src="images/guide/zh-setup-wifi.webp" width="390" height="604" alt="Wi-Fi network: a network picked, with Connect marked" loading="lazy"></figure>
+        </div>
+        <div class="step">
+          <div>
+            <p class="no">Step 4 of 4</p>
+            <h3>Connected</h3>
+            <ol>
+              <li>Note the <span class="ui">Device address</span>.</li>
+              <li>Press <span class="ui">Finish setup</span>. <span class="ui long">Closes the setup Wi-Fi. It closes by itself after 5 minutes.</span></li>
+              <li>Join your own Wi-Fi again and open the device address. See <a href="#page">The device page</a>.</li>
+            </ol>
+            <p class="later"><span class="ui">Could not connect</span>: the screen says why. Press <span class="ui">Try again</span>.</p>
+          </div>
+          <figure><img src="images/guide/zh-setup-done.webp" width="390" height="490" alt="Connected, with the device address and Finish setup marked" loading="lazy"></figure>
+        </div>
+        <div class="box"><h4>Keep the device password.</h4><p>Without it, the only way back in is a factory reset (see <a href="#security-reset">Restart or factory reset</a>).</p></div>
+      </section>
+
+      <section class="part" id="setup-lost">
+        <h3>Lost the setup password</h3>
+        <ol>
+          <li>Plug the board into the computer by USB.</li>
+          <li>Open <a href="install/" target="_blank" rel="noopener">zherodius.com/install</a>.</li>
+          <li>Press <span class="ui">Show setup password</span> (not <span class="ui">Install</span>) and choose the board.</li>
+          <li>The setup Wi-Fi name and password appear again.</li>
+        </ol>
+        <p>This works until the board is set up.</p>
+      </section>
+    </section>
+
+    <section class="chapter" id="page">
+      <p class="eyebrow">Chapter 3</p>
+      <h2>The device page</h2>
+      <p class="lead">Every Zherodius device has its own page on your network. Everything about the device is there: what it switches and reads, its Wi-Fi, schedules, connections and updates.</p>
+
+      <div class="about">
+        <div class="card"><h4>What it does</h4><p>Shows and switches what the device drives and reads, and holds all its settings.</p></div>
+        <div class="card"><h4>When</h4><p>Any time, from a computer, tablet or phone on the same network as the device.</p></div>
+        <div class="card"><h4>Have ready</h4><ul><li>The device address, or its IP address</li><li>The device password you chose during setup</li></ul></div>
+      </div>
+
+      <div class="step" id="page-signin">
+        <div>
+          <p class="no">Step 1 of 4</p>
+          <h3>Sign in</h3>
+          <ol>
+            <li>Open the device address in a browser, for example <span class="ui">http://kitchen-lights.local</span>, or its IP address.</li>
+            <li>Type the <span class="ui">Device password</span>.</li>
+            <li>Press <span class="ui">Sign in</span>.</li>
+          </ol>
+          <p class="later">The tabs at the bottom are <span class="ui">Home</span>, <span class="ui">Status</span> and <span class="ui">Settings</span>.</p>
+        </div>
+        <figure><img src="images/guide/zh-signin.webp" width="390" height="300" alt="The Sign in screen, with Device password and Sign in marked" loading="lazy"></figure>
+      </div>
+
+      <div class="step" id="page-home">
+        <div>
+          <p class="no">Step 2 of 4</p>
+          <h3>Home</h3>
+          <p class="is">What the device drives and reads, in groups: <span class="ui">Relays</span>, <span class="ui">Lights</span>, <span class="ui">Buzzers</span>, <span class="ui">Sensors</span>, <span class="ui long">Buttons and switches</span>. Only what you added is shown. Before that, the screen says <span class="ui">No peripherals yet</span>.</p>
+          <p>At the bottom, <span class="ui">Device status</span>:</p>
+          <ul class="groups">
+            <li><span class="ui">Wi-Fi signal</span></li>
+            <li><span class="ui">Nexternel</span>, and <span class="ui">MQTT</span> when it is on</li>
+            <li><span class="ui">Last start</span></li>
+            <li><span class="ui long">Warnings and problems</span>: <span class="ui">None</span>, or a number. Press <span class="ui">Show</span> to see them.</li>
+          </ul>
+        </div>
+        <figure><img src="images/guide/zh-home.webp" width="390" height="1064" alt="The Home screen with relays, lights, a buzzer and Device status" loading="lazy"></figure>
+      </div>
+
+      <div class="step" id="page-status">
+        <div>
+          <p class="no">Step 3 of 4</p>
+          <h3>Status</h3>
+          <ol>
+            <li>Press <span class="ui">Status</span> at the bottom.</li>
+          </ol>
+          <p class="is">Two tabs: <span class="ui">Event log</span>, what happened, newest first, and <span class="ui">Health</span>, how the device is doing. See <a href="#log">Event log and Health</a>.</p>
+        </div>
+        <figure><img src="images/guide/zh-status.webp" width="390" height="1192" alt="The Status screen on the Health tab, with Status marked" loading="lazy"></figure>
+      </div>
+
+      <div class="step" id="page-settings">
+        <div>
+          <p class="no">Step 4 of 4</p>
+          <h3>Settings</h3>
+          <ol>
+            <li>Press <span class="ui">Settings</span> at the bottom.</li>
+          </ol>
+          <ul class="groups">
+            <li><span class="ui">Connections</span>: <span class="ui">Wi-Fi</span>, <span class="ui">Bluetooth</span>, <span class="ui">Nexternel</span>, <span class="ui">MQTT</span>.</li>
+            <li><span class="ui">Device</span>: <span class="ui">Device name</span>, <span class="ui">Peripherals</span>, <span class="ui">Display</span>, <span class="ui">Schedules</span>, <span class="ui">Date and time</span>. <span class="ui">Display</span> shows when a display is added, <span class="ui">Schedules</span> when a relay or light is added.</li>
+            <li><span class="ui long">Security and updates</span>: <span class="ui">Device password</span>, <span class="ui">Firmware</span>, <span class="ui">Backup and restore</span>.</li>
+            <li><span class="ui">About</span>: <span class="ui">Device information</span>, <span class="ui long">Restart or factory reset</span>, <span class="ui">Sign out</span>.</li>
+          </ul>
+        </div>
+        <figure><img src="images/guide/zh-settings.webp" width="390" height="1099" alt="The Settings screen, with Settings marked" loading="lazy"></figure>
+      </div>
+
+      <div class="box">
+        <h4>Device not answering.</h4>
+        <p>Shown at the top when the page cannot reach the device. Check the device's power and Wi-Fi.</p>
+      </div>
+
+      <section class="part" id="page-wifi">
+        <div class="step">
+          <div>
+            <h3>Change the Wi-Fi network</h3>
+            <ol>
+              <li>Settings → <span class="ui">Wi-Fi</span>.</li>
+              <li>Press <span class="ui">Scan for networks</span>.</li>
+              <li>Pick the network, type its password, and press <span class="ui">Connect</span>.</li>
+            </ol>
+            <p class="later">If it can't join within 30 seconds, it goes back to the old network.</p>
+          </div>
+          <figure><img src="images/guide/zh-wifi.webp" width="390" height="844" alt="The Wi-Fi screen, with Scan for networks marked" loading="lazy"></figure>
+        </div>
+      </section>
+
+      <section class="part" id="page-name">
+        <div class="step">
+          <div>
+            <h3>Device name</h3>
+            <ol>
+              <li>Settings → <span class="ui">Device name</span>.</li>
+              <li><span class="ui">Name</span>: the name shown at the top of the device page.</li>
+              <li><span class="ui">Address name</span>: the device address. The new address is shown under it.</li>
+              <li>Press <span class="ui">Save</span>.</li>
+            </ol>
+          </div>
+          <figure><img src="images/guide/zh-name.webp" width="390" height="844" alt="The Device name screen, with Save marked" loading="lazy"></figure>
+        </div>
+      </section>
+
+      <section class="part" id="page-time">
+        <div class="step">
+          <div>
+            <h3>Date and time</h3>
+            <ol>
+              <li>Settings → <span class="ui">Date and time</span>.</li>
+              <li><span class="ui">Time zone</span>: pick yours. It is saved straight away: <span class="ui">Saved.</span> When your phone or computer is in another time zone, <span class="ui long">Use my time zone: …</span> sets that one.</li>
+              <li><span class="ui">Time server</span>: where the clock is set from. Type another one if you have a time server on your network, then press <span class="ui">Save time server</span>.</li>
+              <li><span class="ui">Sync now</span>: sets the clock from the time server now. It ends with <span class="ui">Clock synced</span>, or <span class="ui long">No answer from … yet.</span></li>
+            </ol>
+          </div>
+          <figure><img src="images/guide/zh-time.webp" width="390" height="844" alt="The Date and time screen, with Sync now and Save time server marked" loading="lazy"></figure>
+        </div>
+        <p class="next"><a class="btn main" href="#peripherals">Next: Peripherals →</a></p>
+      </section>
+    </section>
+    <section class="chapter" id="peripherals">
+      <p class="eyebrow">Chapter 4</p>
+      <h2>Peripherals</h2>
+      <p class="lead">A peripheral is a part wired to the board: a relay, a button, a sensor, a light, a buzzer or a display. You can add it before it is wired.</p>
+      <div class="about">
+        <div class="card"><h4>What it does</h4><p>Tells the device what is wired to it, and to which pin.</p></div>
+        <div class="card"><h4>When</h4><p>For each part you wire to the board, or before you wire it.</p></div>
+        <div class="card"><h4>Have ready</h4><ul><li>The part's model, printed on it</li><li>The pin you wire it to</li></ul></div>
+      </div>
+      <div class="step">
+        <div>
+          <p class="no">Step 1 of 4</p>
+          <h3>Peripherals</h3>
+          <ol>
+            <li>Settings → <span class="ui">Peripherals</span>.</li>
+            <li>Press <span class="ui">Add peripheral</span>.</li>
+          </ol>
+          <p class="later"><span class="ui">Fitted at the factory.</span>: parts that came with the device. They cannot be removed.</p>
+        </div>
+        <figure><img src="images/guide/zh-parts.webp" width="390" height="955" alt="The Peripherals list, with Add peripheral marked" loading="lazy"></figure>
+      </div>
+      <div class="step">
+        <div>
+          <p class="no">Step 2 of 4</p>
+          <h3>Add peripheral</h3>
+          <ol>
+            <li>Choose what it does: <span class="ui">Relay</span>, <span class="ui">Button or switch</span>, <span class="ui long">Temperature &amp; humidity</span>, <span class="ui">CO₂ &amp; air</span>, <span class="ui">Light level</span>, <span class="ui long">Motion &amp; presence</span>, <span class="ui">Soil moisture</span>, <span class="ui">Distance</span>, <span class="ui">Energy</span>, <span class="ui">Display</span>, <span class="ui">Lights (LED)</span> or <span class="ui">Buzzer</span>.</li>
+          </ol>
+          <p class="later">Only what this board can drive is shown.</p>
+        </div>
+        <figure><img src="images/guide/zh-add.webp" width="390" height="955" alt="Add peripheral: every kind of part" loading="lazy"></figure>
+      </div>
+      <div class="step">
+        <div>
+          <p class="no">Step 3 of 4</p>
+          <h3>The model</h3>
+          <ol>
+            <li>Choose the model. With many models, type its name in <span class="ui">Search</span>.</li>
+          </ol>
+          <p class="later">Each model says whether it is tested: see <a href="#peripherals-tested">Tested or not yet tested</a>.</p>
+        </div>
+        <figure><img src="images/guide/zh-models.webp" width="390" height="955" alt="The list of models, with Search marked" loading="lazy"></figure>
+      </div>
+      <div class="step">
+        <div>
+          <p class="no">Step 4 of 4</p>
+          <h3>The part</h3>
+          <ol>
+            <li>Type a <span class="ui">Name</span> and choose the <span class="ui">Pin</span>. The page says which wire goes to it.</li>
+            <li>Parts on two wires, SDA and SCL: choose the <span class="ui">SDA pin</span>, the <span class="ui">SCL pin</span> and the <span class="ui">Address</span>. Or press <span class="ui">Scan</span> to find the part.</li>
+            <li>Press <span class="ui">Save</span>.</li>
+          </ol>
+        </div>
+        <figure><img src="images/guide/zh-part-form.webp" width="390" height="844" alt="A new part: model, name and pin, with Save marked" loading="lazy"></figure>
+      </div>
+      <section class="part" id="peripherals-change">
+        <h3>Change or remove a peripheral</h3>
+        <p>Press it in the list. To remove it: <span class="ui">Remove peripheral</span>, then press it again.</p>
+      </section>
+      <section class="part" id="peripherals-tested">
+        <h3>Tested or not yet tested</h3>
+        <p>Each model shows one of these:</p>
+        <ul class="groups">
+          <li><span class="ui">Tested on a real board</span>: we tried this part on a board and it works.</li>
+          <li><span class="ui long">Built from the data sheet, not yet tested</span>: we built it from the maker's data sheet. We have not tried the part itself yet.</li>
+        </ul>
+        <div class="box"><h4>Using a part that is not yet tested?</h4><p>Please tell us how it works: email <a href="mailto:support@zherodius.com">support@zherodius.com</a> with the model, your board, and what works or does not.</p></div>
+      </section>
+    </section>
+
+    <section class="chapter" id="readings">
+      <p class="eyebrow">Chapter 5</p>
+      <h2>Readings</h2>
+      <p class="lead">Readings are on Home → <span class="ui">Sensors</span>. Each sensor shows its name, its main reading, and its other readings below.</p>
+      <ul class="groups">
+        <li><span class="ui">Warming up</span>: some sensors give no reading for their first minutes.</li>
+        <li><span class="ui">--</span> and <span class="ui">Not answering</span>: the board cannot read the sensor. Check its wires and its pins in <a href="#peripherals">Peripherals</a>.</li>
       </ul>
-    </li>
-    <li>A USB cable that carries data, not only power.</li>
-    <li>A 2.4 GHz Wi-Fi network.</li>
-    <li>A browser on a computer, tablet or phone.</li>
-  </ul>
+      <section class="part" id="readings-voc">
+        <h3>VOC index (SGP40)</h3>
+        <p>VOC index 100 is this room's usual air. Higher means more VOCs: lower is better. When you cook, it jumps to about 320. It settles back towards 100 within minutes.</p>
+      </section>
+      <section class="part" id="readings-soil">
+        <div class="step">
+          <div>
+            <h3>Soil moisture</h3>
+            <p class="is">The sensor needs two voltages: <span class="ui">Dry (mV)</span> and <span class="ui">In water (mV)</span>. <span class="ui long">Dry: in the air. In water: up to its line.</span></p>
+            <ol>
+              <li>Hold the sensor in the air. Press <span class="ui">Use the voltage now</span> under <span class="ui">Dry (mV)</span>.</li>
+              <li>Put it in water up to its line. Press <span class="ui">Use the voltage now</span> under <span class="ui">In water (mV)</span>.</li>
+              <li>Press <span class="ui">Save</span>.</li>
+            </ol>
+          </div>
+          <figure><img src="images/guide/zh-soil.webp" width="390" height="844" alt="A soil moisture sensor, with Use the voltage now marked" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="part" id="readings-energy">
+        <h3>Energy meter</h3>
+        <ul class="groups">
+          <li><span class="ui">Blinks per kWh</span>: <span class="ui long">Printed on the meter next to imp/kWh.</span></li>
+          <li><span class="ui">Total so far (kWh)</span>: <span class="ui long">Type the meter's reading to match it.</span></li>
+        </ul>
+      </section>
+      <section class="part" id="readings-bt">
+        <div class="step">
+          <div>
+            <h3>Bluetooth sensors</h3>
+            <p class="is">The board can also read Bluetooth sensors: <span class="ui long">BTHome (unencrypted), Xiaomi with pvvx or ATC firmware, Govee, RuuviTag.</span></p>
+            <ol>
+              <li>Settings → <span class="ui">Bluetooth</span>. Switch it on. <span class="ui long">Switching restarts the device. Relays stay as they are.</span></li>
+              <li>Press <span class="ui">Search for sensors</span>.</li>
+              <li>Press <span class="ui">Add</span> on the sensor you want.</li>
+            </ol>
+            <p class="later">On Home it shows Bluetooth and its battery. <span class="ui">Not heard for 30 minutes</span>: check its battery and the distance to the board. <span class="ui long">Encrypted by the maker. Can't be read.</span>: switch the encryption off in the maker's app.</p>
+          </div>
+          <figure><img src="images/guide/zh-bt.webp" width="390" height="844" alt="The Bluetooth screen, with its switch marked" loading="lazy"></figure>
+        </div>
+      </section>
+    </section>
 
-  <h2 id="setup">2. Putting Zherodius on a board</h2>
-  <h3>Installing</h3>
-  <p>You need a computer with Chrome, Edge, Opera, or Firefox 151 or newer. Safari does not work.</p>
-  <ol>
-    <li>Open <a href="install/" target="_blank" rel="noopener">zherodius.com/install</a>.</li>
-    <li><span class="screen">Choose your board</span>.</li>
-    <li>Plug the board into the computer by USB.</li>
-    <li>Press <span class="screen">Install</span>. The browser asks which device to use: choose the board.</li>
-    <li>The page shows <span class="screen">Setup Wi-Fi</span> and <span class="screen">Password</span>. Write them down, or press <span class="screen">Copy</span> or <span class="screen">Print</span>.</li>
-  </ol>
-  <p>Everything on the board is erased.</p>
-  <h3>If you lose the setup password</h3>
-  <ol>
-    <li>Plug the board into the computer by USB.</li>
-    <li>Open <a href="install/" target="_blank" rel="noopener">zherodius.com/install</a>.</li>
-    <li>Press <span class="screen">Show setup password</span> (not <span class="screen">Install</span>) and choose the board.</li>
-    <li>The setup Wi-Fi name and password appear again.</li>
-  </ol>
-  <p>This works until the board is set up.</p>
-  <h3>The setup page</h3>
-  <ol>
-    <li>Power the board. It opens its own setup Wi-Fi, <span class="screen">Zherodius-</span> and 6 characters, for example <span class="screen">Zherodius-9250E4</span>.</li>
-    <li>Join that Wi-Fi with your device. The setup page opens. If it does not, open <span class="screen">192.168.4.1</span>.</li>
-    <li><span class="screen">Set up your Zherodius</span>: press <span class="screen">Start</span>.</li>
-    <li><span class="screen">Name and password</span>:
-      <ul>
-        <li><span class="screen">Device name</span>: for example Kitchen lights.</li>
-        <li><span class="screen">Address name</span>: filled in from the name. Small letters, digits and dashes. The page's address is shown below it, for example <span class="screen">http://kitchen-lights.local</span>.</li>
-        <li><span class="screen">Device password</span>: <span class="screen">12 to 64 characters.</span> Not a well-known password, and not the same few characters over and over. Then <span class="screen">Password again</span>.</li>
-      </ul>
-      Press <span class="screen">Next</span>.</li>
-    <li><span class="screen">Wi-Fi network</span>: pick the network the board will use. <span class="screen">2.4 GHz only.</span> Type its password and press <span class="screen">Connect</span>.<br>
-        Not in the list: <span class="screen">Scan again</span>, or <span class="screen">Type the Wi-Fi name</span>.</li>
-    <li><span class="screen">Connected to</span> your network: note the <span class="screen">Device address</span>. Press <span class="screen">Finish setup</span>. <span class="screen">Closes the setup Wi-Fi. It closes by itself after 5 minutes.</span></li>
-    <li>Join your network again with your device and open the device address.</li>
-  </ol>
-  <p><span class="screen">Could not connect</span>: the screen says why. Press <span class="screen">Try again</span>.</p>
-  <p class="note">Keep the device password. Without it, the only way back in is a factory reset (see <a href="#security">Security and updates</a>).</p>
+    <section class="chapter" id="switching">
+      <p class="eyebrow">Chapter 6</p>
+      <h2>Buttons, relays and schedules</h2>
+      <p class="lead">How the device switches: from its page, from buttons wired to it or on Bluetooth, and by time.</p>
+      <section class="part" id="switching-relays">
+        <div class="step">
+          <div>
+            <h3>Relays</h3>
+            <p class="is">Add a relay in <a href="#peripherals">Peripherals</a>. Then choose:</p>
+            <ul class="groups">
+              <li><span class="ui">Switches on with</span>: <span class="ui">LOW</span> or <span class="ui">HIGH</span>. Not sure? Wire the relay and press <span class="ui">Detect</span>. The board chooses for you.</li>
+              <li><span class="ui">After a power cut</span>: <span class="ui">Stay off</span>, <span class="ui">As it was before</span> or <span class="ui">Switch on</span>.</li>
+              <li><span class="ui">Switch off by itself</span>: <span class="ui">Never</span>, or <span class="ui">After a set time</span> in <span class="ui">Minutes (1 to 1440)</span>.</li>
+            </ul>
+            <p class="later">On Home, press a relay to switch it on or off. It shows since when, for example <span class="ui">On since 18:00</span>, and its next schedule.</p>
+          </div>
+          <figure><img src="images/guide/zh-relay.webp" width="390" height="844" alt="A relay's settings: Switches on with, After a power cut, Switch off by itself" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="part" id="switching-lights">
+        <h3>Lights and buzzers</h3>
+        <ul class="groups">
+          <li>Lights: a switch, <span class="ui">Brightness</span>, and <span class="ui">Colour</span> for colour LEDs. <span class="ui">Slow on and off</span>: <span class="ui">At once</span> or <span class="ui">Over a time</span>.</li>
+          <li>Buzzers: press <span class="ui">Sound</span>, or <span class="ui">Stop</span>.</li>
+        </ul>
+      </section>
+      <section class="part" id="switching-buttons">
+        <div class="step">
+          <div>
+            <h3>Wired buttons and switches</h3>
+            <div class="box"><h4>Low voltage only, never mains (230 V).</h4><p>A button or switch goes between a pin and GND or 3.3 V.</p></div>
+            <ol>
+              <li>Add a <span class="ui">Button or switch</span> in Peripherals.</li>
+              <li><span class="ui">Kind</span>: <span class="ui">Push button</span>, or <span class="ui">Switch or contact</span> (for example a door contact).</li>
+              <li><span class="ui">Pressed means</span>: <span class="ui">Pin connected to GND</span> or <span class="ui">Pin connected to 3.3 V</span>.</li>
+              <li><span class="ui">Switches</span>: the relay or light it switches.</li>
+              <li>Press <span class="ui">Save</span>.</li>
+            </ol>
+            <p class="later">On Home it shows <span class="ui">Open</span> or <span class="ui">Closed</span>.</p>
+          </div>
+          <figure><img src="images/guide/zh-button.webp" width="390" height="844" alt="A new button: Kind, Pressed means and Switches" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="part" id="switching-bt">
+        <h3>Bluetooth buttons and remotes</h3>
+        <p><span class="ui long">BTHome buttons, encryption off: Shelly BLU Button1, BLU RC Button 4, BLU Wall Switch 4.</span> Add a relay or light first, so there is something to switch.</p>
+        <ol>
+          <li>Settings → <span class="ui">Bluetooth</span> → <span class="ui">Add a button or remote</span>.</li>
+          <li>Press the button now. Then press <span class="ui">Add</span>.</li>
+          <li>For <span class="ui">Press</span>, <span class="ui">Double press</span>, <span class="ui">Triple press</span> and <span class="ui">Long press</span>, choose what it does, for example <span class="ui">Kitchen: on / off</span>. Each choice is saved at once.</li>
+        </ol>
+      </section>
+      <section class="part" id="switching-schedules">
+        <div class="step">
+          <div>
+            <h3>Schedules</h3>
+            <ol>
+              <li>Settings → <span class="ui">Schedules</span> → <span class="ui">Add schedule</span>.</li>
+              <li><span class="ui">Relay or light</span>: choose one.</li>
+              <li><span class="ui">What it does</span>: <span class="ui">Switch on</span> or <span class="ui">Switch off</span>.</li>
+              <li><span class="ui">Time</span> and <span class="ui">Days</span>. Or press <span class="ui">Every day</span>, <span class="ui">Mon to Fri</span> or <span class="ui">Sat and Sun</span>.</li>
+              <li>Press <span class="ui">Save</span>.</li>
+            </ol>
+            <p class="later">Schedules need the clock. <span class="ui long">Clock not set. Schedules can't run.</span>: check the Wi-Fi, then Settings → <span class="ui">Date and time</span> → <span class="ui">Sync now</span>.</p>
+          </div>
+          <figure><img src="images/guide/zh-schedule.webp" width="390" height="844" alt="A new schedule: relay or light, what it does, time and days" loading="lazy"></figure>
+        </div>
+      </section>
+    </section>
 
-  <h2 id="page">3. The device page: Home, Status, Settings</h2>
-  <h3>Sign in</h3>
-  <ol>
-    <li>Open the device address, for example <span class="screen">http://kitchen-lights.local</span>, or its IP address.</li>
-    <li>Type the <span class="screen">Device password</span>. Press <span class="screen">Sign in</span>.</li>
-  </ol>
-  <p>The tabs at the bottom are <span class="screen">Home</span>, <span class="screen">Status</span> and <span class="screen">Settings</span>.</p>
-  <p><span class="screen">Device not answering.</span> at the top: the board cannot be reached. Check its power and Wi-Fi.</p>
-  <h3>Home</h3>
-  <p>What the board drives and reads: <span class="screen">Relays</span>, <span class="screen">Lights</span>, <span class="screen">Buzzers</span>, <span class="screen">Sensors</span>, <span class="screen">Buttons and switches</span>. Only what you added is shown. Before that: <span class="screen">No peripherals yet</span>.</p>
-  <p><span class="screen">Device status</span>:</p>
-  <ul>
-    <li><span class="screen">Wi-Fi signal</span></li>
-    <li><span class="screen">Nexternel</span>, and <span class="screen">MQTT</span> when it is on</li>
-    <li><span class="screen">Last start</span></li>
-    <li><span class="screen">Warnings and problems</span>: <span class="screen">None</span>, or a number. Press <span class="screen">Show</span> to see them.</li>
-  </ul>
-  <h3>Status</h3>
-  <p><span class="screen">Event log</span> and <span class="screen">Health</span> (see <a href="#log">Event log and Health</a>).</p>
-  <h3>Settings</h3>
-  <ul>
-    <li><span class="screen">Connections</span>: <span class="screen">Wi-Fi</span>, <span class="screen">Bluetooth</span>, <span class="screen">Nexternel</span>, <span class="screen">MQTT</span>.</li>
-    <li><span class="screen">Device</span>: <span class="screen">Device name</span>, <span class="screen">Peripherals</span>, <span class="screen">Display</span>, <span class="screen">Schedules</span>, <span class="screen">Date and time</span>. <span class="screen">Display</span> shows when a display is added, <span class="screen">Schedules</span> when a relay or light is added.</li>
-    <li><span class="screen">Security and updates</span>: <span class="screen">Device password</span>, <span class="screen">Firmware</span>, <span class="screen">Backup and restore</span>.</li>
-    <li><span class="screen">About</span>: <span class="screen">Device information</span>, <span class="screen">Restart or factory reset</span>, <span class="screen">Sign out</span>.</li>
-  </ul>
-  <h3>Change the Wi-Fi network</h3>
-  <ol>
-    <li>Settings → <span class="screen">Wi-Fi</span> → <span class="screen">Scan for networks</span>.</li>
-    <li>Pick the network, type its password, press <span class="screen">Connect</span>.</li>
-  </ol>
-  <p><span class="screen">If it can't join within 30 seconds, it goes back to</span> the old network.</p>
-  <h3>Name and time</h3>
-  <ul>
-    <li>Settings → <span class="screen">Device name</span>: <span class="screen">Name</span> and <span class="screen">Address name</span>. Press <span class="screen">Save</span>.</li>
-    <li>Settings → <span class="screen">Date and time</span>: <span class="screen">Time zone</span>, <span class="screen">Time server</span>, <span class="screen">Sync now</span>.</li>
-  </ul>
+    <section class="chapter" id="connections">
+      <p class="eyebrow">Chapter 7</p>
+      <h2>Connections</h2>
+      <p class="lead">Zherodius works on its own. It can also join Nexternel, or an MQTT system such as Home Assistant.</p>
+      <section class="part" id="connections-nexternel">
+        <div class="step">
+          <div>
+            <h3>Nexternel</h3>
+            <ol>
+              <li>Settings → <span class="ui">Nexternel</span> → <span class="ui">Pair with Nexternel</span>.</li>
+              <li>The <span class="ui">Pairing code</span> appears. <span class="ui long">Type this code in Nexternel.</span></li>
+              <li>In Nexternel: <span class="ui">Devices</span> → <span class="ui">Add device</span> → <span class="ui">Zherodius</span>. Type the code. Press <span class="ui">Pair and add</span>. See the <a href="https://www.nexternel.com/guide#device-zherodius" target="_blank" rel="noopener">Nexternel guide</a>.</li>
+            </ol>
+            <ul class="groups">
+              <li>The code works for 5 minutes. <span class="ui">Stop pairing</span> ends it sooner.</li>
+              <li>A board can pair with up to 3 Nexternel servers. <span class="ui long">The most is 3. Unpair one to pair another.</span></li>
+              <li>Already paired: the button is <span class="ui long">Pair with another Nexternel</span>.</li>
+              <li>To unpair: press <span class="ui">Unpair</span> and the name, then press again.</li>
+            </ul>
+          </div>
+          <figure><img src="images/guide/zh-nexternel.webp" width="390" height="844" alt="The Nexternel screen of a paired device, with Pair with another Nexternel marked" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="part" id="connections-mqtt">
+        <div class="step">
+          <div>
+            <h3>MQTT</h3>
+            <ol>
+              <li>Settings → <span class="ui">MQTT</span>. Switch it on.</li>
+              <li><span class="ui">Server</span> and <span class="ui">Port</span> (1883 is filled in). <span class="ui">Encryption (TLS)</span> if your server uses it.</li>
+              <li><span class="ui">User name</span> and <span class="ui">Password</span>, if your server needs them.</li>
+              <li><span class="ui">Topic prefix</span>: the start of every topic for this board.</li>
+              <li><span class="ui long">Announce to Home Assistant</span>: Home Assistant finds the board by itself.</li>
+              <li>Press <span class="ui">Save</span>.</li>
+            </ol>
+            <p class="later"><span class="ui">Trying to connect…</span> stays when the board cannot reach the server. Check the server and port.</p>
+          </div>
+          <figure><img src="images/guide/zh-mqtt.webp" width="390" height="844" alt="The MQTT screen, with its switch marked" loading="lazy"></figure>
+        </div>
+      </section>
+    </section>
 
-  <h2 id="peripherals">4. Peripherals</h2>
-  <p>A peripheral is a part wired to the board: a relay, a button, a sensor, a light, a buzzer or a display. You can add it before it is wired.</p>
-  <h3>Add a peripheral</h3>
-  <ol>
-    <li>Settings → <span class="screen">Peripherals</span> → <span class="screen">Add peripheral</span>.</li>
-    <li>Choose what it does: <span class="screen">Relay</span>, <span class="screen">Button or switch</span>, <span class="screen">Temperature &amp; humidity</span>, <span class="screen">CO₂ &amp; air</span>, <span class="screen">Light level</span>, <span class="screen">Motion &amp; presence</span>, <span class="screen">Soil moisture</span>, <span class="screen">Distance</span>, <span class="screen">Energy</span>, <span class="screen">Display</span>, <span class="screen">Lights (LED)</span> or <span class="screen">Buzzer</span>. Only what this board can drive is shown.</li>
-    <li>Choose the model. With many models, type its name in <span class="screen">Search</span>.</li>
-    <li>Type a <span class="screen">Name</span> and choose the <span class="screen">Pin</span>. The page says which wire goes to it.<br>
-        Parts on two wires, SDA and SCL: choose the <span class="screen">SDA pin</span>, the <span class="screen">SCL pin</span> and the <span class="screen">Address</span>. Or press <span class="screen">Scan</span> to find the part.</li>
-    <li>Press <span class="screen">Save</span>.</li>
-  </ol>
-  <p>To change or remove one: press it in the list. <span class="screen">Remove peripheral</span>, then press again.</p>
-  <p><span class="screen">Fitted at the factory.</span>: parts that came with the device. They cannot be removed.</p>
-  <h3>Tested or not yet tested</h3>
-  <p>Each model shows one of these:</p>
-  <ul>
-    <li><span class="screen">Tested on a real board</span>: we tried this part on a board and it works.</li>
-    <li><span class="screen">Built from the data sheet, not yet tested</span>: we built it from the maker's data sheet. We have not tried the part itself yet.</li>
-  </ul>
-  <p class="note">Using a part that is not yet tested? Please tell us how it works: email <a href="mailto:support@zherodius.com">support@zherodius.com</a> with the model, your board, and what works or does not.</p>
+    <section class="chapter" id="security">
+      <p class="eyebrow">Chapter 8</p>
+      <h2>Security and updates</h2>
+      <p class="lead">The device password, new versions of Zherodius, backups, and what to do with a lost board.</p>
+      <section class="part" id="security-password">
+        <div class="step">
+          <div>
+            <h3>Device password</h3>
+            <ol>
+              <li>Settings → <span class="ui">Device password</span>.</li>
+              <li>Type the <span class="ui">Current password</span>, the <span class="ui">New password</span> (<span class="ui">12 to 64 characters.</span> Not a well-known password, and not the same few characters over and over) and the <span class="ui">New password again</span>.</li>
+              <li>Press <span class="ui">Change password</span>.</li>
+            </ol>
+            <p class="later"><span class="ui">Too many wrong tries.</span>: wait the seconds shown, then try again. A password chosen before version 2.7.7 keeps working. The new rule applies when a password is chosen or changed.</p>
+          </div>
+          <figure><img src="images/guide/zh-password.webp" width="390" height="844" alt="The Device password screen, with Change password marked" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="part" id="security-firmware">
+        <div class="step">
+          <div>
+            <h3>Firmware</h3>
+            <p class="is">The board looks for a new version by itself once a day (<span class="ui">Automatic update check</span>). It never installs by itself.</p>
+            <ol>
+              <li>Settings → <span class="ui">Firmware</span>. <span class="ui">Check for updates</span> looks now.</li>
+              <li><span class="ui long">Version … is ready to install.</span>: press <span class="ui">Install update</span>.</li>
+              <li><span class="ui">Installed. Restarting…</span> Settings are kept.</li>
+            </ol>
+            <p class="later">If the new version does not start properly, the board goes back to the version it had.</p>
+            <p class="later">A board without internet: download the file for its board from <a href="https://github.com/reynsys/Zherodius/releases" target="_blank" rel="noopener">github.com/reynsys/Zherodius</a>. Then <span class="ui">Update from a file</span> → <span class="ui">Choose firmware file</span> → <span class="ui">Install update</span>. Only newer Zherodius files for this board are taken.</p>
+          </div>
+          <figure><img src="images/guide/zh-firmware.webp" width="390" height="844" alt="The Firmware screen, with Check for updates marked" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="part" id="security-backup">
+        <div class="step">
+          <div>
+            <h3>Backup and restore</h3>
+            <ul class="groups">
+              <li><span class="ui">Download backup file</span>: a file with the board's settings. <span class="ui long">Passwords and pairings are not included.</span></li>
+              <li><span class="ui">Choose backup file</span> → <span class="ui">Restore from this file</span>. <span class="ui long">Replaces the current settings. The device restarts.</span></li>
+            </ul>
+            <p class="later">A backup from a different board brings everything except its peripherals and schedules.</p>
+          </div>
+          <figure><img src="images/guide/zh-backup.webp" width="390" height="844" alt="The Backup and restore screen" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="part" id="security-lost">
+        <h3>A lost or stolen board</h3>
+        <p>Anyone holding a board can read its Wi-Fi password and its MQTT login from the board's memory. The device password cannot be read.</p>
+        <ol>
+          <li>Remove the board where it is paired, for example in Nexternel: <span class="ui">Devices</span> → the board → <span class="ui">Remove device</span>.</li>
+          <li>Change the Wi-Fi password on your router, and the MQTT login if the board used one.</li>
+        </ol>
+        <p>Boards outdoors are easiest to take. If your router has a guest Wi-Fi, put your devices on it.</p>
+      </section>
+      <section class="part" id="security-reset">
+        <div class="step">
+          <div>
+            <h3>Restart or factory reset</h3>
+            <ol>
+              <li>Settings → <span class="ui long">Restart or factory reset</span>.</li>
+              <li><span class="ui">Restart</span>: <span class="ui long">Relays stay as they are.</span></li>
+              <li><span class="ui">Factory reset</span>: <span class="ui long">Clears every setting. Opens the setup Wi-Fi … again.</span> Type the device password to confirm, press <span class="ui">Factory reset</span>.</li>
+            </ol>
+            <p class="later">Forgot the password? Hold the BOOT button for 10 seconds instead. On ESP32 boards it is next to the USB socket. Then set the board up again (see <a href="#setup-page">The setup page</a>).</p>
+          </div>
+          <figure><img src="images/guide/zh-reset.webp" width="390" height="844" alt="Restart and Factory reset" loading="lazy"></figure>
+        </div>
+      </section>
+    </section>
 
-  <h2 id="readings">5. Readings</h2>
-  <p>Readings are on <span class="screen">Home</span> → <span class="screen">Sensors</span>. Each sensor shows its name, its main reading, and its other readings below.</p>
-  <ul>
-    <li><span class="screen">Warming up</span>: some sensors give no reading for their first minutes.</li>
-    <li><span class="screen">--</span> and <span class="screen">Not answering</span>: the board cannot read the sensor. Check its wires and its pins in <span class="screen">Peripherals</span>.</li>
-  </ul>
-  <h3>VOC index (SGP40)</h3>
-  <p><span class="screen">VOC index</span> 100 is this room's usual air. Higher means more VOCs: lower is better.</p>
-  <p>When you cook, it jumps to about 320. It settles back towards 100 within minutes.</p>
-  <h3>Soil moisture</h3>
-  <p>The sensor needs two voltages: <span class="screen">Dry (mV)</span> and <span class="screen">In water (mV)</span>. <span class="screen">Dry: in the air. In water: up to its line.</span></p>
-  <ol>
-    <li>Hold the sensor in the air. Press <span class="screen">Use the voltage now</span> under <span class="screen">Dry (mV)</span>.</li>
-    <li>Put it in water up to its line. Press <span class="screen">Use the voltage now</span> under <span class="screen">In water (mV)</span>.</li>
-    <li>Press <span class="screen">Save</span>.</li>
-  </ol>
-  <h3>Energy meter</h3>
-  <ul>
-    <li><span class="screen">Blinks per kWh</span>: <span class="screen">Printed on the meter next to imp/kWh.</span></li>
-    <li><span class="screen">Total so far (kWh)</span>: <span class="screen">Type the meter's reading to match it.</span></li>
-  </ul>
-  <h3>Bluetooth sensors</h3>
-  <p>The board can also read Bluetooth sensors: <span class="screen">BTHome (unencrypted), Xiaomi with pvvx or ATC firmware, Govee, RuuviTag.</span></p>
-  <ol>
-    <li>Settings → <span class="screen">Bluetooth</span>. Switch it on. <span class="screen">Switching restarts the device. Relays stay as they are.</span></li>
-    <li>Press <span class="screen">Search for sensors</span>.</li>
-    <li>Press <span class="screen">Add</span> on the sensor you want.</li>
-  </ol>
-  <p>On <span class="screen">Home</span> it shows <span class="screen">Bluetooth</span> and its battery. <span class="screen">Not heard for 30 minutes</span>: check its battery and the distance to the board.</p>
-  <p><span class="screen">Encrypted by the maker. Can't be read.</span>: switch the encryption off in the maker's app.</p>
+    <section class="chapter" id="log">
+      <p class="eyebrow">Chapter 9</p>
+      <h2>Event log and Health</h2>
+      <p class="lead">What happened on the device, and how it is doing now. Both are under <span class="ui">Status</span>.</p>
+      <div class="step" id="log-events">
+        <div>
+          <h3>Event log</h3>
+          <p class="is">Status → <span class="ui">Event log</span>: what happened, newest first, by day.</p>
+          <ul class="groups">
+            <li><span class="ui">Show</span>: <span class="ui">All events</span>, <span class="ui long">Relays, lights and buzzers only</span>, <span class="ui long">Wi-Fi and connections only</span> or <span class="ui long">Warnings and problems only</span>.</li>
+            <li>Green: information. Yellow: a warning. Red: a problem.</li>
+            <li><span class="ui">Show older events</span>: more.</li>
+            <li><span class="ui">Download</span>: the whole log as a file. Send it with your email when you ask for help.</li>
+          </ul>
+        </div>
+        <figure><img src="images/guide/zh-eventlog.webp" width="390" height="844" alt="The Event log, with Show and Download marked" loading="lazy"></figure>
+      </div>
+      <div class="step" id="log-health">
+        <div>
+          <h3>Health</h3>
+          <p class="is">Status → <span class="ui">Health</span>. At the top: <span class="ui">No problems found</span>, or each problem.</p>
+          <ul class="groups">
+            <li><span class="ui">Power and restarts</span>: <span class="ui">Last start</span>, <span class="ui">Uptime</span>, <span class="ui">Cause of the last start</span>.</li>
+            <li><span class="ui">Wi-Fi</span>: <span class="ui">Network</span>, <span class="ui">Signal</span>, <span class="ui">Dropped connections</span>, <span class="ui">IP address</span>, and how well messages get through (<span class="ui">Pieces sent again</span>, <span class="ui">Lost on the way</span>, <span class="ui">Time to repair</span>).</li>
+            <li><span class="ui">Connections</span>: <span class="ui">Bluetooth</span>, <span class="ui">Nexternel</span>, <span class="ui">MQTT</span>.</li>
+            <li><span class="ui">Memory</span>: <span class="ui">Working memory</span>, <span class="ui">Fine</span>, <span class="ui">Getting full</span> or <span class="ui">Almost full</span>.</li>
+          </ul>
+        </div>
+        <figure><img src="images/guide/zh-status.webp" width="390" height="1192" alt="The Health tab" loading="lazy"></figure>
+      </div>
+    </section>
 
-  <h2 id="switching">6. Buttons, relays and schedules</h2>
-  <h3>Relays</h3>
-  <p>Add a relay in <span class="screen">Peripherals</span> (see <a href="#peripherals">Peripherals</a>). Then choose:</p>
-  <ul>
-    <li><span class="screen">Switches on with</span>: <span class="screen">LOW</span> or <span class="screen">HIGH</span>. Not sure? Wire the relay and press <span class="screen">Detect</span>. The board chooses for you.</li>
-    <li><span class="screen">After a power cut</span>: <span class="screen">Stay off</span>, <span class="screen">As it was before</span> or <span class="screen">Switch on</span>.</li>
-    <li><span class="screen">Switch off by itself</span>: <span class="screen">Never</span>, or <span class="screen">After a set time</span> in <span class="screen">Minutes (1 to 1440)</span>.</li>
-  </ul>
-  <p>On <span class="screen">Home</span>, press a relay to switch it on or off. It shows since when, for example <span class="screen">On since 18:00</span>, and its next schedule.</p>
-  <h3>Lights and buzzers</h3>
-  <ul>
-    <li><span class="screen">Lights</span>: a switch, <span class="screen">Brightness</span>, and <span class="screen">Colour</span> for colour LEDs. <span class="screen">Slow on and off</span>: <span class="screen">At once</span> or <span class="screen">Over a time</span>.</li>
-    <li><span class="screen">Buzzers</span>: press <span class="screen">Sound</span>, or <span class="screen">Stop</span>.</li>
-  </ul>
-  <h3>Wired buttons and switches</h3>
-  <p class="note"><span class="screen">Low voltage only, never mains (230 V).</span></p>
-  <ol>
-    <li>Add a <span class="screen">Button or switch</span> in <span class="screen">Peripherals</span>.</li>
-    <li><span class="screen">Kind</span>: <span class="screen">Push button</span>, or <span class="screen">Switch or contact</span> (for example a door contact).</li>
-    <li><span class="screen">Pressed means</span>: <span class="screen">Pin connected to GND</span> or <span class="screen">Pin connected to 3.3 V</span>.</li>
-    <li><span class="screen">Switches</span>: the relay or light it switches.</li>
-    <li>Press <span class="screen">Save</span>.</li>
-  </ol>
-  <p>On <span class="screen">Home</span> it shows <span class="screen">Open</span> or <span class="screen">Closed</span>.</p>
-  <h3>Bluetooth buttons and remotes</h3>
-  <p><span class="screen">BTHome buttons, encryption off: Shelly BLU Button1, BLU RC Button 4, BLU Wall Switch 4.</span></p>
-  <ol>
-    <li>Settings → <span class="screen">Bluetooth</span> → <span class="screen">Add a button or remote</span>.</li>
-    <li><span class="screen">Press the button now.</span> Then press <span class="screen">Add</span>.</li>
-    <li>For <span class="screen">Press</span>, <span class="screen">Double press</span>, <span class="screen">Triple press</span> and <span class="screen">Long press</span>, choose what it does, for example <span class="screen">Kitchen: on / off</span>. Each choice is saved at once.</li>
-  </ol>
-  <p>Add a relay or light first, so there is something to switch.</p>
-  <h3>Schedules</h3>
-  <ol>
-    <li>Settings → <span class="screen">Schedules</span> → <span class="screen">Add schedule</span>.</li>
-    <li><span class="screen">Relay or light</span>: choose one.</li>
-    <li><span class="screen">What it does</span>: <span class="screen">Switch on</span> or <span class="screen">Switch off</span>.</li>
-    <li><span class="screen">Time</span> and <span class="screen">Days</span>. Or press <span class="screen">Every day</span>, <span class="screen">Mon to Fri</span> or <span class="screen">Sat and Sun</span>.</li>
-    <li>Press <span class="screen">Save</span>.</li>
-  </ol>
-  <p>Schedules need the clock. <span class="screen">Clock not set. Schedules can't run.</span>: check the Wi-Fi, then Settings → <span class="screen">Date and time</span> → <span class="screen">Sync now</span>.</p>
+    <section class="chapter" id="help">
+      <p class="eyebrow">Chapter 10</p>
+      <h2>Help</h2>
+      <p class="lead">Something not working, or a question this guide does not answer.</p>
+      <ol>
+        <li>Status → <span class="ui">Health</span> shows each problem the device has found. See <a href="#log">Event log and Health</a>.</li>
+        <li>Email <a href="mailto:support@zherodius.com">support@zherodius.com</a> with your board, the Zherodius version (Settings → <span class="ui">Firmware</span>) and what happens. Add the event log file (Status → <span class="ui">Event log</span> → <span class="ui">Download</span>).</li>
+      </ol>
+    </section>
+  </main>
+</div>
 
-  <h2 id="connections">7. Connections</h2>
-  <p>Zherodius works on its own. It can also join Nexternel, or an MQTT system such as Home Assistant.</p>
-  <h3>Nexternel</h3>
-  <ol>
-    <li>Settings → <span class="screen">Nexternel</span> → <span class="screen">Pair with Nexternel</span>.</li>
-    <li>The <span class="screen">Pairing code</span> appears. <span class="screen">Type this code in Nexternel.</span></li>
-    <li>In Nexternel: <span class="screen">Devices</span> → <span class="screen">Add device</span> → <span class="screen">Zherodius</span>. Type the code. Press <span class="screen">Pair and add</span>. See the <a href="https://www.nexternel.com/guide#devices">Nexternel guide</a>.</li>
-  </ol>
-  <p>The code works for 5 minutes. <span class="screen">Stop pairing</span> ends it sooner.</p>
-  <p>A board can pair with up to 3 Nexternel servers. <span class="screen">The most is 3. Unpair one to pair another.</span></p>
-  <p>To unpair: press <span class="screen">Unpair</span> and the name, then press again.</p>
-  <h3>MQTT</h3>
-  <ol>
-    <li>Settings → <span class="screen">MQTT</span>. Switch it on.</li>
-    <li><span class="screen">Server</span> and <span class="screen">Port</span> (1883 is filled in). <span class="screen">Encryption (TLS)</span> if your server uses it.</li>
-    <li><span class="screen">User name</span> and <span class="screen">Password</span>, if your server needs them.</li>
-    <li><span class="screen">Topic prefix</span>: the start of every topic for this board.</li>
-    <li><span class="screen">Announce to Home Assistant</span>: Home Assistant finds the board by itself.</li>
-    <li>Press <span class="screen">Save</span>.</li>
-  </ol>
-  <p><span class="screen">Trying to connect…</span> stays when the board cannot reach the server. Check the server and port.</p>
-
-  <h2 id="security">8. Security and updates</h2>
-  <h3>Device password</h3>
-  <ol>
-    <li>Settings → <span class="screen">Device password</span>.</li>
-    <li>Type the <span class="screen">Current password</span>, the <span class="screen">New password</span> (<span class="screen">12 to 64 characters.</span> Not a well-known password, and not the same few characters over and over) and the <span class="screen">New password again</span>.</li>
-    <li>Press <span class="screen">Change password</span>.</li>
-  </ol>
-  <p><span class="screen">Too many wrong tries.</span>: wait the seconds shown, then try again.</p>
-  <p>A password chosen before version 2.7.7 keeps working. The new rule applies when a password is chosen or changed.</p>
-  <h3>Firmware</h3>
-  <p>The board looks for a new version by itself once a day (<span class="screen">Automatic update check</span>). It never installs by itself.</p>
-  <ol>
-    <li>Settings → <span class="screen">Firmware</span>. <span class="screen">Check for updates</span> looks now.</li>
-    <li><span class="screen">Version … is ready to install.</span>: press <span class="screen">Install update</span>.</li>
-    <li><span class="screen">Installed. Restarting…</span>. Settings are kept.</li>
-  </ol>
-  <p>If the new version does not start properly, the board goes back to the version it had.</p>
-  <p>A board without internet: download the file for its board from <a href="https://github.com/reynsys/Zherodius/releases">github.com/reynsys/Zherodius</a>. Then <span class="screen">Update from a file</span> → <span class="screen">Choose firmware file</span> → <span class="screen">Install update</span>. Only newer Zherodius files for this board are taken.</p>
-  <h3>Backup and restore</h3>
-  <ul>
-    <li><span class="screen">Download backup file</span>: a file with the board's settings. <span class="screen">Passwords and pairings are not included.</span></li>
-    <li><span class="screen">Choose backup file</span> → <span class="screen">Restore from this file</span>. <span class="screen">Replaces the current settings. The device restarts.</span></li>
-  </ul>
-  <p>A backup from a different board brings everything except its peripherals and schedules.</p>
-  <h3>A lost or stolen board</h3>
-  <p>Anyone holding a board can read its Wi-Fi password and its MQTT login from the board's memory. The device password cannot be read.</p>
-  <ol>
-    <li>Remove the board where it is paired, for example in Nexternel: <span class="screen">Devices</span> → the board → <span class="screen">Remove device</span>.</li>
-    <li>Change the Wi-Fi password on your router, and the MQTT login if the board used one.</li>
-  </ol>
-  <p>Boards outdoors are easiest to take. If your router has a guest Wi-Fi, put your devices on it.</p>
-  <h3>Restart or factory reset</h3>
-  <p>Settings → <span class="screen">Restart or factory reset</span>.</p>
-  <ul>
-    <li><span class="screen">Restart</span>: <span class="screen">Relays stay as they are.</span></li>
-    <li><span class="screen">Factory reset</span>: <span class="screen">Clears every setting. Opens the setup Wi-Fi</span> again. Type the device password to confirm, press <span class="screen">Factory reset</span>.</li>
-  </ul>
-  <p>Forgot the password? <span class="screen">Or hold the BOOT button for 10 seconds.</span> On ESP32 boards it is next to the USB socket. Then set the board up again (see <a href="#setup">The setup page</a>).</p>
-
-  <h2 id="log">9. Event log and Health</h2>
-  <h3>Event log</h3>
-  <p><span class="screen">Status</span> → <span class="screen">Event log</span>: what happened, newest first, by day.</p>
-  <ul>
-    <li><span class="screen">Show</span>: <span class="screen">All events</span>, <span class="screen">Relays, lights and buzzers only</span>, <span class="screen">Wi-Fi and connections only</span> or <span class="screen">Warnings and problems only</span>.</li>
-    <li>Green: information. Yellow: a warning. Red: a problem.</li>
-    <li><span class="screen">Show older events</span>: more.</li>
-    <li><span class="screen">Download</span>: the whole log as a file. Send it with your email when you ask for help.</li>
-  </ul>
-  <h3>Health</h3>
-  <p><span class="screen">Status</span> → <span class="screen">Health</span>. At the top: <span class="screen">No problems found</span>, or each problem.</p>
-  <ul>
-    <li><span class="screen">Power and restarts</span>: <span class="screen">Last start</span>, <span class="screen">Uptime</span>, <span class="screen">Cause of the last start</span>.</li>
-    <li><span class="screen">Wi-Fi</span>: <span class="screen">Network</span>, <span class="screen">Signal</span>, <span class="screen">Dropped connections</span>, <span class="screen">IP address</span>, and how well messages get through (<span class="screen">Pieces sent again</span>, <span class="screen">Lost on the way</span>, <span class="screen">Time to repair</span>).</li>
-    <li><span class="screen">Connections</span>: <span class="screen">Bluetooth</span>, <span class="screen">Nexternel</span>, <span class="screen">MQTT</span>.</li>
-    <li><span class="screen">Memory</span>: <span class="screen">Working memory</span>, <span class="screen">Fine</span>, <span class="screen">Getting full</span> or <span class="screen">Almost full</span>.</li>
-  </ul>
-
-  <h2 id="help">10. Help</h2>
-  <p>Email <a href="mailto:support@zherodius.com">support@zherodius.com</a>.</p>
-</main>
 <footer class="foot"><div class="in">
   <a href="install/">Install</a><a href="guide.html">Guide</a><a href="https://github.com/reynsys/Zherodius/releases" target="_blank" rel="noopener">Releases</a><a href="mailto:support@zherodius.com">support@zherodius.com</a>
   <span class="c">Made by <a href="https://www.reynsys.com">Reynsys</a> · <a href="https://www.nexternel.com">Nexternel</a> · © 2026 Reynsys</span>
 </div></footer>
+<script>
+// The chapter list marks the chapter being read (the same as the Nexternel guide).
+const links = [...document.querySelectorAll('.chapters > ol > li > a')];
+const chapters = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function current() {
+  let at = chapters[0];
+  for (const c of chapters) if (c.getBoundingClientRect().top < 140) at = c;
+  for (const a of links) a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + at.id);
+}
+addEventListener('scroll', current, { passive: true }); current();
+// On a phone the chapter list starts folded at the top; on a computer it stays open beside the text.
+if (matchMedia("(max-width: 860px)").matches) document.querySelector(".chapters").removeAttribute("open");
+</script>
 </body>
 </html>
