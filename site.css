@@ -1,9 +1,11 @@
-/* Zherodius colours (ZherodiuS docs/colours.md), the same as the device pages */
+/* Zherodius colours (ZherodiuS docs/colours.md), the same as the device pages. Light pages: blend #06b6d4 → #84cc16
+   with dark text on it (Rey 24/12/2026, choice B); links #0e7490; small parts #0891b2; headline words #0891b2 → #65a30d. */
 :root {
-  --aqua: #0e7f9a; --lime: #4d7c0f; --blend: linear-gradient(135deg, #0e7f9a, #4d7c0f);
+  --aqua: #0e7490; --small: #0891b2; --lime: #84cc16; --blend: linear-gradient(135deg, #06b6d4, #84cc16);
+  --line-blend: linear-gradient(90deg, #06b6d4, #84cc16); --head-blend: linear-gradient(135deg, #0891b2, #65a30d);
   --good: #1f8a52; --warn: #a86a00; --bad: #c4372a;
   --page: #f6f9f8; --card: #ffffff; --raised: #eef4f3; --line: #dbe6e4;
-  --ink: #0f1a1b; --soft: #4f6563; --off: #c9d6d4; --onblend: #ffffff;
+  --ink: #0f1a1b; --soft: #4f6563; --off: #c9d6d4; --onblend: #06231a;
   color-scheme: light;
 }
 /* The site is light only (Rey 24/12/2026), like nexternel.com and the device pages since Zherodius 2.7.8. */
@@ -12,6 +14,8 @@ body { font-family: Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans
 a { color: var(--aqua); }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
 .top { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--line); }
+/* The colour line under the top bar (like nexternel.com's rainbow line) */
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--line-blend); }
 .top .in { max-width: 1040px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 16px; }
 .top .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 19px; margin-right: auto; }
 .top .brand img { width: 34px; height: 34px; }
