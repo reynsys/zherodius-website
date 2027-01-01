@@ -422,7 +422,7 @@ figure img { display: block; width: 100%; height: auto; border-radius: 16px; bor
           <p class="no">Step 2 of 4</p>
           <h3>Add peripheral</h3>
           <ol>
-            <li>Choose what it does: <span class="ui">Relay</span>, <span class="ui">Button or switch</span>, <span class="ui long">Temperature &amp; humidity</span>, <span class="ui">CO₂ &amp; air</span>, <span class="ui">Light level</span>, <span class="ui long">Motion &amp; presence</span>, <span class="ui">Soil moisture</span>, <span class="ui">Distance</span>, <span class="ui">Energy</span>, <span class="ui">Display</span>, <span class="ui">Lights (LED)</span> or <span class="ui">Buzzer</span>.</li>
+            <li>Choose what it does: <span class="ui">Relay</span>, <span class="ui">Button or switch</span>, <span class="ui long">Temperature &amp; humidity</span>, <span class="ui">CO₂ &amp; air</span>, <span class="ui">Light level</span>, <span class="ui long">Motion &amp; presence</span>, <span class="ui">Soil moisture</span>, <span class="ui">Distance</span>, <span class="ui">Radiation</span>, <span class="ui">Energy</span>, <span class="ui">Display</span>, <span class="ui">Lights (LED)</span> or <span class="ui">Buzzer</span>.</li>
           </ol>
           <p class="later">Only what this board can drive is shown.</p>
         </div>
@@ -490,6 +490,37 @@ figure img { display: block; width: 100%; height: auto; border-radius: 16px; bor
             </ol>
           </div>
           <figure><img src="images/guide/zh-soil.webp" width="390" height="844" alt="A soil moisture sensor, with Use the voltage now marked" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="part" id="readings-geiger">
+        <h3>Geiger counter</h3>
+        <p>For a Geiger counter board with a pulse output, marked <span class="ui">INT</span> or <span class="ui">OUT</span>. From Zherodius 2.8.1.</p>
+        <p class="later">It shows background radiation. It is not a certified measuring device or an alarm.</p>
+        <div class="box"><h4>High voltage</h4><p>The glass tube and the parts next to it work at about 400 V. Do not touch them while the board has power, or just after.</p></div>
+        <h4>Connect it</h4>
+        <ol>
+          <li>Unplug everything.</li>
+          <li>Connect <span class="ui">GND</span> to <span class="ui">GND</span>.</li>
+          <li>Connect the Geiger board's <span class="ui">5V</span> to the ESP32 board's <span class="ui">5V</span> or <span class="ui">VIN</span>. Leave the Geiger board's own USB socket empty.</li>
+          <li>On a CAJOE V1.2 board, put a 1 MΩ resistor between its <span class="ui">INT</span> wire and GND. It sends 5 V pulses, too much for an ESP32 pin.</li>
+          <li>Measure before you connect the pulse wire: power on, multimeter on DC volts, between the pulse wire and GND. It must be between 2.6 V and 3.6 V.</li>
+          <li>Unplug again. Connect the pulse wire to the pin you choose. The resistor stays in place.</li>
+        </ol>
+        <p><img src="images/guide/zh-geiger-wiring.webp" width="1500" height="690" style="width:100%;height:auto" alt="Wiring: GND to GND, 5V to 5V, INT to the chosen pin, and a 1 megaohm resistor from INT to GND" loading="lazy"></p>
+        <p class="later">Other Geiger boards need other resistors. Keep the pulse wire short and covered: touching it adds false counts.</p>
+        <div class="step">
+          <div>
+            <h4>Add it</h4>
+            <ol>
+              <li>Settings → <span class="ui">Peripherals</span> → <span class="ui">Add peripheral</span> → <span class="ui">Radiation</span>.</li>
+              <li>Choose the <span class="ui">Pin</span> with the pulse wire.</li>
+              <li><span class="ui long">CPM for 1 µSv/h</span>: the number from your tube's data. Without it you see only the counts.</li>
+              <li>Press <span class="ui">Save</span>. The first reading comes after about one minute.</li>
+            </ol>
+            <p class="later">CPM is counts per minute. It goes up and down by itself: 15 to 35 is usual for a small J305 tube. For the J305, published numbers run from 123 to 301, so µSv/h is an estimate.</p>
+            <p class="later"><span class="ui">Not answering</span>: the pulse wire is not connected, or nothing was counted for 10 minutes.</p>
+          </div>
+          <figure><img src="images/guide/zh-geiger.webp" width="390" height="844" alt="A Geiger counter: name, model, CPM for 1 µSv/h and pin" loading="lazy"></figure>
         </div>
       </section>
       <section class="part" id="readings-energy">
